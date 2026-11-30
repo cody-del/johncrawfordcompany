@@ -8,9 +8,9 @@
 
 1. **Brand legal name.** The forms, the policy pages and the samples all name **John Crawford Company**. That must match the legal name on the A2P brand registration and the EIN exactly. If the IRS record reads differently, change `LEGAL_NAME` in `scripts/sms_consent.py` and the policy pages, rebuild and redeploy before submitting.
 2. **The website change is live.** Open https://www.johncrawfordcompany.com/contact/ and check that both SMS checkboxes appear and are unchecked. A reviewer who sees a form without them rejects the campaign.
-3. **The landing pages match.** https://www.johncrawfordcompany.com/sms-consent/ names the go.johncrawfordcompany.com landing pages as an opt-in method, so their forms must carry the same two optional, unchecked checkboxes before submitting (`cody-del/johncrawfordlanding`).
+3. **The landing pages are not an opt-in method.** Since Nov 30, 2026 the Google Ads landing pages at go.johncrawfordcompany.com carry no SMS checkboxes (leads are not texted), and https://www.johncrawfordcompany.com/sms-consent/ says opt-in is through the website forms only. Do not list the landing pages as an opt-in method.
 4. **Only text people who opted in.** Any GoHighLevel workflow that texts leads must filter on the tag `sms-transactional-opt-in` (service texts) or `sms-marketing-opt-in` (promotional texts). A lead without the tag did not consent.
-5. **The "only opt-in methods" claim is true.** The SMS consent page says the website and landing-page forms are the only ways people opt in to texts: no paper forms, keywords, purchased lists or third-party leads. If John Crawford Company collects consent any other way, update the page and this package first.
+5. **The "only opt-in methods" claim is true.** The SMS consent page says the website forms are the only way people opt in to texts: no paper forms, keywords, purchased lists or third-party leads. If John Crawford Company collects consent any other way, update the page and this package first.
 
 ## Campaign structure
 
@@ -23,7 +23,6 @@ The forms collect service and promotional consent with separate checkboxes, so t
 | Live opt-in form (contact page) | https://www.johncrawfordcompany.com/contact/ |
 | Same opt-in on a product page | https://www.johncrawfordcompany.com/shutters/ |
 | Same opt-in on the repair request form | https://www.johncrawfordcompany.com/services/blind-shade-repair/ |
-| Landing page opt-in | https://go.johncrawfordcompany.com/ |
 | SMS consent workflow and disclosure | https://www.johncrawfordcompany.com/sms-consent/ |
 | Privacy Policy | https://www.johncrawfordcompany.com/privacy/ |
 | Terms of Service (SMS Terms section) | https://www.johncrawfordcompany.com/terms/ |
@@ -32,7 +31,7 @@ The forms collect service and promotional consent with separate checkboxes, so t
 
 Paste into "How do end-users consent to receive messages?":
 
-> End users opt in only through the lead forms on https://www.johncrawfordcompany.com and the landing pages at https://go.johncrawfordcompany.com. On the website, the form appears on the contact page (https://www.johncrawfordcompany.com/contact/), the repair request page (https://www.johncrawfordcompany.com/services/blind-shade-repair/) and each product page, such as https://www.johncrawfordcompany.com/shutters/. After entering their name, phone and email, the user may select either, both or neither of two optional checkboxes. Neither is preselected or required to submit the form.
+> End users opt in only through the lead forms on https://www.johncrawfordcompany.com. On the website, the form appears on the contact page (https://www.johncrawfordcompany.com/contact/), the repair request page (https://www.johncrawfordcompany.com/services/blind-shade-repair/) and each product page, such as https://www.johncrawfordcompany.com/shutters/. After entering their name, phone and email, the user may select either, both or neither of two optional checkboxes. Neither is preselected or required to submit the form.
 >
 > Checkbox 1 (service): "I agree to receive service texts from John Crawford Company about consultations, appointments, estimates, installations, repairs, and customer support."
 >
@@ -74,7 +73,7 @@ Use the service samples only for the Customer Care campaign and the promotional 
 
 ## Keyword replies
 
-- **Opt-in keywords:** none. Opt-in is by website and landing-page form only.
+- **Opt-in keywords:** none. Opt-in is by website form only.
 - **Opt-in confirmation message** (first text after a form opt-in): `John Crawford Company: Thanks for opting in to texts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.`
 - **Opt-out keywords:** STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT
 - **Opt-out reply:** `John Crawford Company: You have been unsubscribed and will receive no further messages.`

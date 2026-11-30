@@ -457,10 +457,10 @@ support_page('Terms of Service', '/terms/', 'Terms of Service | John Crawford Co
 support_page('SMS Consent and Messaging Information', '/sms-consent/', 'SMS Consent and Messaging Information | John Crawford Company',
     'How John Crawford Company collects optional SMS consent on its website forms, and how service and promotional text messages are used.', '''
   <h1>SMS Consent and Messaging Information</h1>
-  <p class="statement-date">Effective November 25, 2026.</p>
+  <p class="statement-date">Effective November 30, 2026.</p>
   <p>This page explains how John Crawford Company collects consent to send text messages and how those messages are used.</p>
   <h2>How Website Visitors Opt In</h2>
-  <p>Our only SMS opt-in methods are the lead forms on our website, www.johncrawfordcompany.com, and on our landing pages at go.johncrawfordcompany.com. On www.johncrawfordcompany.com, the forms are on the <a href="/contact/">contact page</a>, the <a href="/services/blind-shade-repair/">repair request page</a> and the <a href="/shades/">shades</a>, <a href="/blinds/">blinds</a>, <a href="/shutters/">shutters</a>, <a href="/drapery/">drapery</a> and <a href="/motorized-shades/">motorized shades</a> pages.</p>
+  <p>Our only SMS opt-in method is the lead forms on our website, www.johncrawfordcompany.com. Our Google Ads landing pages at go.johncrawfordcompany.com do not collect SMS consent. On www.johncrawfordcompany.com, the forms are on the <a href="/contact/">contact page</a>, the <a href="/services/blind-shade-repair/">repair request page</a> and the <a href="/shades/">shades</a>, <a href="/blinds/">blinds</a>, <a href="/shutters/">shutters</a>, <a href="/drapery/">drapery</a> and <a href="/motorized-shades/">motorized shades</a> pages.</p>
   <p>Website visitors enter their contact information and may independently select either, both or neither of two optional SMS checkboxes. The service-message checkbox covers consultations, appointments, estimates, installation scheduling, repairs, project updates and customer-service notifications. The promotional-message checkbox covers special offers, discounts, product announcements and seasonal promotions.</p>
   <p>Neither checkbox is preselected, and consent is not required to request a consultation, request a repair or make a purchase. We do not use paper forms, login-gated forms, purchased lists, shared opt-in lists, keyword opt-in or third-party lead consent as SMS opt-in methods.</p>
   <h2>Consent Is Specific and Voluntary</h2>
