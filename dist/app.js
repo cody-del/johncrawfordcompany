@@ -1,3 +1,19 @@
+// GA4 phone_click for every tap-to-call link (header Call now, hero, footer, contact page and any
+// added later): one capture-phase listener, so a handler that stops the click can't hide it. It sits
+// first so an error further down can't keep it from installing. Same rule as generate_lead: gtag
+// exists only on www.johncrawfordcompany.com after the visitor allows Performance cookies, so before
+// consent (and on previews) nothing is sent or queued. GA4 only, no Ads or Meta event.
+document.addEventListener('click', event => {
+  const link = event.target.closest?.('a[href^="tel:"]');
+  if (!link) return;
+  try {
+    if (typeof gtag === 'function') gtag('event', 'phone_click', {
+      link_url: link.getAttribute('href'),
+      link_text: link.textContent.replace(/\s+/g, ' ').trim().slice(0, 100),
+    });
+  } catch {}
+}, true);
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-navigation');
 const dropdowns = [...document.querySelectorAll('.nav-dropdown, .header-call')];
@@ -261,7 +277,7 @@ document.querySelectorAll('form[data-lead-form]').forEach(form => {
   const status = form.querySelector('.lead-form-status');
   const button = form.querySelector('button[type="submit"]');
   const buttonLabel = button.textContent;
-  const fields = [...form.querySelectorAll('input:not([type="radio"]):not([name="website"]), select, textarea')];
+  const fields = [...form.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([name="website"]), select, textarea')];
   let pending = false;
   const human = humanCheck(form);
 
@@ -321,7 +337,11 @@ document.querySelectorAll('form[data-lead-form]').forEach(form => {
       const formData = new FormData(form);
       const photos = [...(form.querySelector('input[type="file"]')?.files ?? [])];
       formData.delete('photos');
+      // The optional SMS boxes go as true/false (false when unticked or missing); lead.mjs tags and notes them.
+      for (const name of ['sms_transactional', 'sms_marketing']) formData.delete(name);
       const payload = Object.fromEntries(formData);
+      payload.smsTransactionalOptIn = form.querySelector('input[name="sms_transactional"]')?.checked === true;
+      payload.smsMarketingOptIn = form.querySelector('input[name="sms_marketing"]')?.checked === true;
       payload.form = form.dataset.leadForm;
       payload.page = location.pathname;
       // Time since the page started loading, on this browser's own clock.
