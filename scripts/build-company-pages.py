@@ -6,6 +6,8 @@ import re
 import subprocess
 import sys
 
+from sms_consent import sms_consent
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 CONTENT = json.loads((ROOT / 'content/company-pages.json').read_text())
@@ -125,7 +127,7 @@ def head(page, kind):
 <link rel="preload" href="/assets/brand-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand-latin-0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=fonts-2"><link rel="stylesheet" href="/styles.css?v=footer-blog-20261111">
-<link rel="stylesheet" href="/hubs.css?v=contact-centered-1"><link rel="stylesheet" href="/company-pages.css?v=company-pages-7">
+<link rel="stylesheet" href="/hubs.css?v=sms-consent-1"><link rel="stylesheet" href="/company-pages.css?v=company-pages-7">
 <script src="/app.js?v=header-contact-20261105" defer></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </head><body class="interior-page company-page company-page--{page.get('css_class', page['name'].lower())}"><noscript><iframe src="https://ob.esnbranding.com/ns/812741747104d2a36e3927a603f46db5.html?ch=" width="0" height="0" style="display:none"></iframe></noscript>
@@ -172,13 +174,23 @@ def consultation_form():
         </div>
       </fieldset>
       <div class="hub-form-field"><label for="company-message">Message</label><textarea id="company-message" name="message" rows="3" maxlength="3000" required></textarea></div>
-      <p class="hub-form-required">All fields except appointment choice are required.</p>
+      <p class="hub-form-required">All fields except appointment choice and SMS updates are required.</p>
+      ''' + sms_consent('company') + '''
       <div class="lead-form-trap" aria-hidden="true"><label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn btn-primary" type="submit">Request a consultation</button>
       </div>
       <p class="lead-form-status" role="status" tabindex="-1"></p>
       <p class="hub-form-notice" id="company-form-notice">We use the information you provide to respond to your project inquiry. <a href="/privacy/">Privacy Policy</a>.</p>
     </form>'''
+
+
+def linked_story(items):
+    """The About story, with its drapery mention linked to the drapery page (the page that should rank for drapery searches)."""
+    html = paragraphs(items)
+    phrase = 'how drapery will move on its track'
+    if html.count(phrase) != 1:
+        raise ValueError(f'About story must mention "{phrase}" once')
+    return html.replace(phrase, 'how <a href="/drapery/">drapery</a> will move on its track')
 
 
 def about_body(page):
@@ -189,7 +201,7 @@ def about_body(page):
       <figure class="company-hero-art company-photo"><img src="/assets/john-crawford-showroom.webp" alt="John Crawford outside his Woodland Hills showroom, pointing to the John Crawford Company sign." width="1024" height="768" fetchpriority="high" decoding="async"></figure>
     </div></section>
     <section class="section company-story" aria-labelledby="story-heading"><div class="container company-story-grid">
-      <h2 id="story-heading">{e(page['story_heading'])}</h2><div class="company-prose">{paragraphs(page['story'])}</div>
+      <h2 id="story-heading">{e(page['story_heading'])}</h2><div class="company-prose">{linked_story(page['story'])}</div>
     </div></section>
     <section class="section company-feature linen" aria-labelledby="approach-heading"><div class="container company-feature-grid">
       <figure class="company-photo"><img src="/assets/products/provenance.jpg" alt="Natural woven shades over tall windows beside a sofa and wood-framed lounge chair." width="1280" height="945" loading="lazy" decoding="async"><figcaption>Hunter Douglas Provenance® Woven Wood Shades</figcaption></figure>
@@ -218,10 +230,21 @@ def contact_body(page):
     </div><div class="container company-showroom-areas"><p>{e(page['areas'])}</p></div></section>
     <section class="section company-help" aria-labelledby="repair-heading"><div class="container company-help-grid">
       <h2 id="repair-heading">{e(page['repair_heading'])}</h2><div class="company-prose"><p>{e(page['repair'])}</p>
+      <p>Learn more about <a href="/services/blind-shade-repair/">blind and shade repair in Woodland Hills</a>, including the repair request form for photos.</p>
       <a class="text-link" href="mailto:john@johncrawford.com?subject=Window%20treatment%20repair">Email us about a repair</a>
       <nav class="company-product-links" aria-label="Explore window treatments"><a href="/shades/">Shades</a><a href="/blinds/">Blinds</a><a href="/shutters/">Shutters</a><a href="/drapery/">Drapery</a><a href="/motorized-shades/">Motorized shades</a></nav></div>
     </div></section>
     </main>'''
+
+
+def linked_intro(page):
+    html = e(page['intro'])
+    for link in page.get('intro_links', []):
+        text = e(link['text'])
+        if text not in html:
+            raise ValueError(f'Intro link text not found: {link["text"]}')
+        html = html.replace(text, f'<a href="{e(link["href"])}">{text}</a>', 1)
+    return html
 
 
 def service_areas_body(page):
@@ -238,7 +261,7 @@ def service_areas_body(page):
         )
     return f'''<main id="main">
     <section class="section area-hero linen" aria-labelledby="page-heading"><div class="container">
-      {breadcrumbs(page)}<h1 id="page-heading">{e(page['heading'])}</h1><p class="area-intro">{e(page['intro'])}</p>
+      {breadcrumbs(page)}<h1 id="page-heading">{e(page['heading'])}</h1><p class="area-intro">{linked_intro(page)}</p>
       <div class="area-actions"><a class="btn btn-primary" href="/contact/#appointment-form">Request a consultation</a><a class="text-link" href="tel:+18188845464">Call (818) 884-5464</a></div>
     </div></section>
     <section class="section area-directory" aria-label="Service area communities"><div class="container area-regions">{''.join(regions)}</div></section>
