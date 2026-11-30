@@ -87,8 +87,10 @@ test('privacy, terms and the SMS consent page carry the A2P clauses', () => {
   for (const heading of ['How Website Visitors Opt In', 'Consent Is Specific and Voluntary', 'Mobile Information and Sharing', 'Message Types', 'Contact Us']) {
     assert.ok(html.includes(`<h2>${heading}</h2>`), heading);
   }
-  assert.ok(sms.includes('Effective November 25, 2026.'));
-  assert.ok(sms.includes('www.johncrawfordcompany.com') && sms.includes('go.johncrawfordcompany.com'));
+  assert.ok(sms.includes('Effective November 30, 2026.'));
+  // Opt-in is the website forms only; the go. ad landing pages collect no SMS consent (Nov 30, 2026).
+  assert.ok(sms.includes('Our only SMS opt-in method is the lead forms on our website, www.johncrawfordcompany.com.'));
+  assert.ok(sms.includes('Our Google Ads landing pages at go.johncrawfordcompany.com do not collect SMS consent.'));
   assert.ok(sms.includes('John Crawford Company does not sell, rent, lease, or share SMS opt-in data, phone numbers, or consent records with third parties or affiliates for their marketing or promotional purposes. Our customer-relationship platform processes records only on our behalf'));
   assert.ok(sms.includes('Neither checkbox is preselected'));
   assert.ok(sms.includes('22311 Ventura Blvd #101') && sms.includes('(818) 884-5464') && sms.includes('john@johncrawford.com'));
