@@ -4,7 +4,7 @@
     "css_class": "location",
     "slug": "/service-areas/woodland-hills/",
     "title": "Window Treatments in Woodland Hills | John Crawford",
-    "description": "Compare custom blinds, shades, shutters and drapery at John Crawford Company's Woodland Hills showroom, or arrange a free in-home consultation.",
+    "description": "Compare custom blinds, shades, shutters and drapery at John Crawford Company's Woodland Hills showroom, or arrange an in-home consultation.",
     "heading": "Custom window treatments in Woodland Hills",
     "intro": "Arrange a visit to our Woodland Hills showroom on Ventura Boulevard to compare fabrics and finishes in person. We’re happy to help with one window or a whole home.",
     "hero_image": {
@@ -15,7 +15,7 @@
       "caption": "John outside our showroom at 22311 Ventura Blvd #101."
     },
     "hero_cta": "Schedule a showroom visit",
-    "hero_secondary": "Free in-home consultations",
+    "hero_secondary": "In-home consultations",
     "hero_secondary_href": "/services/consultation-measuring/",
     "introduction": {
       "heading": "See the choices in person.",
@@ -39,7 +39,7 @@
     "visit": {
       "heading": "Prefer to compare samples at home?",
       "paragraphs": [
-        "We also offer free in-home consultations in Woodland Hills and Warner Center. Seeing samples in your room makes it easier to compare colors and see how the fabric changes the light.",
+        "We also offer in-home consultations in Woodland Hills and Warner Center. Seeing samples in your room makes it easier to compare colors and see how the fabric changes the light.",
         "We’ll bring samples, talk through your ideas and budget, and take measurements during the visit."
       ],
       "steps": [
@@ -56,16 +56,16 @@
       {"question": "What if I need a blind or shade repaired?", "answer": "We review the product, its condition and the parts available to see whether a repair is possible. The repair request form lets you describe the problem and attach photos.", "link": {"text": "Send a blind or shade repair request", "href": "/services/blind-shade-repair/#repair-inquiry"}}
     ],
     "contact_heading": "Let’s talk about your Woodland Hills home.",
-    "contact_text": "Choose a showroom visit or a free in-home consultation. We’ll help you find a starting point, even if you’re still deciding what you like."
+    "contact_text": "Choose a showroom visit or an in-home consultation. We’ll help you find a starting point, even if you’re still deciding what you like."
   },
   {
     "name": "Bell Canyon",
     "css_class": "location",
     "slug": "/service-areas/bell-canyon/",
     "title": "Window Treatments in Bell Canyon | John Crawford Company",
-    "description": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. Request a free in-home consultation with John Crawford Company.",
+    "description": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. Request an in-home consultation with John Crawford Company.",
     "heading": "Custom window treatments in Bell Canyon",
-    "intro": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. We offer free in-home consultations so you can see samples in your own space and get help choosing.",
+    "intro": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. We offer in-home consultations so you can see samples in your own space and get help choosing.",
     "hero_image": {
       "src": "/assets/products/vignette.jpg",
       "width": 1280,
@@ -74,7 +74,7 @@
       "caption": "Hunter Douglas Vignette® Modern Roman Shades",
       "link": {"text": "Explore Roman shades", "href": "/shades/#roman-shades"}
     },
-    "hero_cta": "Request a free in-home consultation",
+    "hero_cta": "Request an in-home consultation",
     "hero_secondary": "Call (818) 884-5464",
     "hero_secondary_href": "tel:+18188845464",
     "introduction": {
@@ -114,7 +114,7 @@
     },
     "questions_heading": "Questions about getting started",
     "faqs": [
-      {"question": "Do you have a showroom in Bell Canyon?", "answer": "Our showroom is in Woodland Hills, at 22311 Ventura Blvd #101. We serve Bell Canyon with free in-home consultations, and you’re also welcome to arrange a showroom appointment.", "link": {"text": "Visit the Woodland Hills showroom", "href": "/service-areas/woodland-hills/"}},
+      {"question": "Do you have a showroom in Bell Canyon?", "answer": "Our showroom is in Woodland Hills, at 22311 Ventura Blvd #101. We serve Bell Canyon with in-home consultations, and you’re also welcome to arrange a showroom appointment.", "link": {"text": "Visit the Woodland Hills showroom", "href": "/service-areas/woodland-hills/"}},
       {"question": "Do I need to know which product I want?", "answer": "You can start with a question or a few ideas about the room. We’ll help you explore the options, even if you haven’t settled on a style or product."},
       {"question": "Can I replace some treatments and keep others?", "answer": "Yes. We can help with one window or several rooms. We can also help you choose new fabrics and finishes that work with the treatments you want to keep."}
     ],

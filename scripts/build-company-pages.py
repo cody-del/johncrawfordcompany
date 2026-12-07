@@ -169,7 +169,7 @@ def consultation_form():
       <fieldset class="company-appointment-options">
         <legend>I’d like to schedule<span class="sr-only"> (optional)</span></legend>
         <div class="company-appointment-choices">
-          <label for="company-home-consultation"><input id="company-home-consultation" name="appointment-type" value="in-home" type="radio"><span>Free in-home consultation</span></label>
+          <label for="company-home-consultation"><input id="company-home-consultation" name="appointment-type" value="in-home" type="radio"><span>In-home consultation</span></label>
           <label for="company-showroom-appointment"><input id="company-showroom-appointment" name="appointment-type" value="showroom" type="radio"><span>Showroom visit</span></label>
         </div>
       </fieldset>
@@ -267,7 +267,7 @@ def service_areas_body(page):
     <section class="section area-directory" aria-label="Service area communities"><div class="container area-regions">{''.join(regions)}</div></section>
     <section class="section area-contact linen" aria-labelledby="area-contact-heading"><div class="container area-contact-inner">
       <div class="area-contact-copy"><h2 id="area-contact-heading">{e(page['contact_heading'])}</h2><p>{e(page['contact_text'])}</p></div>
-      <a class="btn btn-primary" href="/contact/#appointment-form">Request a free in-home visit</a>
+      <a class="btn btn-primary" href="/contact/#appointment-form">Request an in-home consultation</a>
     </div></section>
     </main>'''
 

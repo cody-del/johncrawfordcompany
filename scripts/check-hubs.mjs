@@ -126,11 +126,11 @@ for (const service of services) {
 }
 const consultationHtml = pages.get('/services/consultation-measuring/')?.html || '';
 const installationHtml = pages.get('/services/window-treatment-installation/')?.html || '';
-requireThat(consultationHtml.includes('<h1 id="page-heading">Free in-home consultation &amp; measuring</h1>') && consultationHtml.includes('id="measuring"'), 'Consultation and measuring need their own service page and heading');
+requireThat(consultationHtml.includes('<h1 id="page-heading">In-home consultation &amp; measuring</h1>') && consultationHtml.includes('id="measuring"'), 'Consultation and measuring need their own service page and heading');
 requireThat(installationHtml.includes('<h1 id="page-heading">Window treatment installation in Los Angeles</h1>') && !installationHtml.includes('Installation includes a walkthrough'), 'Installation needs its own heading and outcome-focused copy');
 for (const html of [consultationHtml, installationHtml]) {
   const hero = html.match(/<section class="section service-hero"[\s\S]*?<\/section>/)?.[0] || '';
-  requireThat(/free in-home consultation/i.test(hero) && /samples[\s\S]*home|home[\s\S]*samples/i.test(hero) && /measurements/i.test(hero), 'Both service heroes must explain the free home visit with samples and measuring');
+  requireThat(/in-home consultation/i.test(hero) && /samples[\s\S]*home|home[\s\S]*samples/i.test(hero) && /measurements/i.test(hero), 'Both service heroes must explain the in-home visit with samples and measuring');
   requireThat(hero.includes('href="/contact/#appointment-form"'), 'Both service hero actions must lead to the central appointment form');
 }
 for (const [route, { html }] of pages) {

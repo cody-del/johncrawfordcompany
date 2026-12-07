@@ -78,7 +78,7 @@
       },
       {
         "question": "What if the treatment needs replacing?",
-        "answer": "We can help you compare new blinds or shades. Tell us what you liked about the original treatment and what you’d change. A free in-home consultation includes samples and measuring for a replacement project."
+        "answer": "We can help you compare new blinds or shades. Tell us what you liked about the original treatment and what you’d change. An in-home consultation includes samples and measuring for a replacement project."
       }
     ],
     "contact_heading": "Let’s find out what your blind or shade needs.",
@@ -129,14 +129,14 @@
     "id": "consultation",
     "name": "Consultation & measuring",
     "slug": "/services/consultation-measuring/",
-    "title": "Free In-Home Consultation & Measuring | John Crawford Co.",
-    "description": "Free in-home window treatment consultations in Los Angeles. We bring samples to your home, help you compare options and take measurements for your project.",
-    "heading": "Free in-home consultation & measuring",
-    "intro": "We come to your home with window treatment samples, take measurements and help you work through the choices in the rooms you’re furnishing. The consultation is free, whether you’re starting with one window or planning several rooms.",
+    "title": "In-Home Consultation & Measuring | John Crawford Co.",
+    "description": "In-home window treatment consultations in Los Angeles. We bring samples to your home, help you compare options and take measurements for your project.",
+    "heading": "In-home consultation & measuring",
+    "intro": "We come to your home with window treatment samples, take measurements and help you work through the choices in the rooms you’re furnishing. We’re happy to help whether you’re starting with one window or planning several rooms.",
     "hero_image": "silhouette",
-    "cta": "Request a free in-home visit",
+    "cta": "Request an in-home consultation",
     "cta_href": "/contact/#appointment-form",
-    "email_subject": "Free in-home window treatment consultation",
+    "email_subject": "In-home window treatment consultation",
     "overview": {
       "heading": "Compare the samples beside your own windows.",
       "paragraphs": [
@@ -196,8 +196,8 @@
     "questions_heading": "Questions about your in-home consultation",
     "faqs": [
       {
-        "question": "Is the in-home consultation free?",
-        "answer": "Yes. The free visit includes bringing samples to your home, discussing your windows and taking measurements for your project. Contact us to arrange a time."
+        "question": "What does an in-home consultation include?",
+        "answer": "The visit includes bringing samples to your home, discussing your windows and taking measurements for your project. Contact us to arrange a time."
       },
       {
         "question": "Do I need to choose a product before we meet?",
@@ -217,10 +217,10 @@
       }
     ],
     "contact_heading": "Let’s see the windows you have in mind.",
-    "contact_text": "Tell us which rooms you’re considering and what you’d like to change. We’ll arrange a free in-home consultation, bring samples and take measurements. We serve Los Angeles and nearby Valley communities from our appointment-only Woodland Hills showroom.",
+    "contact_text": "Tell us which rooms you’re considering and what you’d like to change. We’ll arrange an in-home consultation, bring samples and take measurements. We serve Los Angeles and nearby Valley communities from our appointment-only Woodland Hills showroom.",
     "related": [
       {
-        "text": "Request your free in-home consultation",
+        "text": "Request your in-home consultation",
         "href": "/contact/#appointment-form"
       },
       {
@@ -263,11 +263,11 @@
     "name": "Installation",
     "slug": "/services/window-treatment-installation/",
     "title": "Window Treatment Installation Los Angeles | John Crawford",
-    "description": "Careful measuring and professional installation for custom blinds, shades, shutters and drapery in Los Angeles. Start with a free in-home consultation.",
+    "description": "Careful measuring and professional installation for custom blinds, shades, shutters and drapery in Los Angeles. Start with an in-home consultation.",
     "heading": "Window treatment installation in Los Angeles",
-    "intro": "Even the most beautiful shade, shutter or blind needs to fit well to look right and work properly. Careful measuring and installation are among the most important parts of the job. Start with a free in-home consultation: we bring samples to your home and take measurements for your windows.",
+    "intro": "Even the most beautiful shade, shutter or blind needs to fit well to look right and work properly. Careful measuring and installation are among the most important parts of the job. Start with an in-home consultation: we bring samples to your home and take measurements for your windows.",
     "hero_image": "carole",
-    "cta": "Request a free in-home visit",
+    "cta": "Request an in-home consultation",
     "cta_href": "/contact/#appointment-form",
     "email_subject": "Window treatment installation inquiry",
     "overview": {
@@ -336,7 +336,7 @@
     "faqs": [
       {
         "question": "How do I get started?",
-        "answer": "Request a free in-home consultation. We bring samples, measure your windows and help you work through the product and control choices. From there, we can prepare a quote and discuss installation."
+        "answer": "Request an in-home consultation. We bring samples, measure your windows and help you work through the product and control choices. From there, we can prepare a quote and discuss installation."
       },
       {
         "question": "Can you help with just one window?",
@@ -359,11 +359,11 @@
         "answer": "Call us and describe what is happening. We’ll help work out whether guidance by phone is appropriate or an in-person check is needed. Parts or repairs depend on the product and the problem."
       }
     ],
-    "contact_heading": "Start with a free in-home consultation.",
+    "contact_heading": "Start with an in-home consultation.",
     "contact_text": "Tell us which windows you’d like to cover. We’ll bring samples, take measurements and talk through the product choices and installation work.",
     "related": [
       {
-        "text": "Request your free in-home consultation",
+        "text": "Request your in-home consultation",
         "href": "/contact/#appointment-form"
       },
       {

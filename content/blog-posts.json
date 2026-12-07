@@ -113,7 +113,7 @@
           }
         ],
         "cta": {
-          "text": "Request a free in-home consultation",
+          "text": "Request an in-home consultation",
           "href": "/contact/#appointment-form"
         }
       }
@@ -220,17 +220,17 @@
         "id": "compare-the-choices-in-your-own-room",
         "heading": "Compare the choices in your own room",
         "paragraphs": [
-          "Schedule an appointment at John Crawford Company's Woodland Hills showroom in Los Angeles, or request a free in-home consultation to compare suitable fabrics beside your windows. We help with shade selection, measuring and installation."
+          "Schedule an appointment at John Crawford Company's Woodland Hills showroom in Los Angeles, or request an in-home consultation to compare suitable fabrics beside your windows. We help with shade selection, measuring and installation."
         ],
         "links": [
           {
             "paragraph": 0,
-            "text": "free in-home consultation",
+            "text": "in-home consultation",
             "href": "/services/consultation-measuring/"
           }
         ],
         "cta": {
-          "text": "Request a free in-home consultation",
+          "text": "Request an in-home consultation",
           "href": "/contact/#appointment-form"
         }
       }
@@ -446,13 +446,13 @@
         "heading": "Compare samples beside your own windows",
         "paragraphs": [
           "A fabric sample can look different against a bright window than it does on a table. Seeing it in your room helps you judge the color, texture and light coming through it.",
-          "During a free in-home consultation, we bring samples, take measurements and help you compare suitable options within your budget. You can also arrange an appointment at our Woodland Hills showroom.",
+          "During an in-home consultation, we bring samples, take measurements and help you compare suitable options within your budget. You can also arrange an appointment at our Woodland Hills showroom.",
           "Call (818) 884-5464 to talk about your windows or request a visit."
         ],
         "links": [
           {
             "paragraph": 1,
-            "text": "free in-home consultation",
+            "text": "in-home consultation",
             "href": "/services/consultation-measuring/"
           },
           {
@@ -467,7 +467,7 @@
           }
         ],
         "cta": {
-          "text": "Request a free in-home consultation",
+          "text": "Request an in-home consultation",
           "href": "/contact/#appointment-form"
         }
       }
