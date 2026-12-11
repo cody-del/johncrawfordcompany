@@ -46,11 +46,13 @@ def head(page):
             {'@type': 'ListItem', 'position': 2, 'name': 'Areas We Serve', 'item': BASE + '/service-areas/'},
             {'@type': 'ListItem', 'position': 3, 'name': page['name'], 'item': BASE + page['slug']}
         ]
+        areas = [{'@type': 'Place', 'name': place + ', California'}
+                 for place in page.get('areas_served', [page['name']])]
         graph.append({'@context': 'https://schema.org', '@type': 'Service',
                       '@id': BASE + page['slug'] + '#service', 'url': BASE + page['slug'],
                       'name': page['heading'], 'serviceType': 'Custom window treatments',
                       'description': page['description'], 'provider': {'@id': BASE + '/#business'},
-                      'areaServed': {'@type': 'Place', 'name': page['name'] + ', California'}})
+                      'areaServed': areas[0] if len(areas) == 1 else areas})
         return '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
     return re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', schema, html)
 

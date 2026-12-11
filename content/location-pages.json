@@ -120,5 +120,120 @@
     ],
     "contact_heading": "Plan a visit to your Bell Canyon home.",
     "contact_text": "Tell us which rooms you’re thinking about, or ask for a showroom appointment. We serve Bell Canyon from our Woodland Hills showroom."
+  },
+  {
+    "name": "Calabasas",
+    "areas_served": [
+      "Calabasas",
+      "Hidden Hills"
+    ],
+    "css_class": "location",
+    "slug": "/service-areas/calabasas/",
+    "title": "Window Treatments in Calabasas & Hidden Hills | John Crawford",
+    "description": "Explore custom shades, shutters, blinds and drapery for your Calabasas or Hidden Hills home. Compare samples with an in-home consultation from John Crawford Company.",
+    "heading": "Custom window treatments in Calabasas and Hidden Hills",
+    "intro": "Whether you’re updating one room or comparing options for your whole home, we can help you find window treatments you like living with. We offer in-home consultations in Calabasas and Hidden Hills, with samples to see in your own space.",
+    "hero_image": {
+      "src": "/assets/projects/roman-shades-calabasas.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Roman shades filtering daylight across windows and French doors in a Calabasas, California home.",
+      "caption": "Roman shades filtering daylight across windows and French doors in a Calabasas, California home.",
+      "link": {
+        "text": "Explore Roman shades",
+        "href": "/shades/#roman-shades"
+      }
+    },
+    "hero_cta": "Request an in-home consultation",
+    "hero_secondary": "Call (818) 884-5464",
+    "hero_secondary_href": "tel:+18188845464",
+    "introduction": {
+      "heading": "Keep the light you enjoy.",
+      "paragraphs": [
+        "Some rooms need a little more privacy without feeling closed in. In others, you may want to soften the afternoon light or make the bedroom darker. Looking at fabric samples against the window helps you see how much light comes through and whether you like the color in your room.",
+        "A photo you like, a fabric color or a window you’ve been unsure how to cover can be a good place to start. You don’t need to know the product name to talk with us."
+      ],
+      "link": {
+        "text": "Learn about an in-home consultation",
+        "href": "/services/consultation-measuring/"
+      }
+    },
+    "products_heading": "Shades, shutters, blinds and drapery",
+    "products_intro": "We carry Hunter Douglas and Alta window treatments. Browse the styles below to see what appeals to you, then compare fabrics, finishes and controls with us.",
+    "products": [
+      {
+        "title": "Shades",
+        "text": "Explore the clean look of roller shades, the texture of woven wood or the folds of Roman shades, with light-filtering and room-darkening options.",
+        "href": "/shades/"
+      },
+      {
+        "title": "Plantation shutters",
+        "text": "Adjustable louvers let you change the light and privacy. Compare wood, composite and vinyl collections in a range of finishes.",
+        "href": "/shutters/"
+      },
+      {
+        "title": "Blinds",
+        "text": "Wood, faux wood and metal blinds offer different finishes and slat sizes. Vertical blinds are another option for wide windows and sliding doors.",
+        "href": "/blinds/"
+      },
+      {
+        "title": "Drapery",
+        "text": "Custom fabric panels can frame a window or close across it. Explore fabrics and linings, on their own or paired with shades.",
+        "href": "/drapery/"
+      },
+      {
+        "title": "Motorized shades",
+        "text": "For high windows or shades behind furniture, motorization lets you adjust compatible treatments with a remote or app.",
+        "href": "/motorized-shades/"
+      }
+    ],
+    "feature": {
+      "heading": "Compare the look of shutters and shades.",
+      "image": "palm-beach",
+      "paragraphs": [
+        "Shutters give a window a more structured look. Fabric shades can feel softer, with choices that range from a simple roller shade to woven materials and Roman folds.",
+        "If you’re drawn to both, you can use shutters in some rooms and shades in others. We can help you compare finishes alongside your flooring, furniture and trim so the rooms feel connected."
+      ],
+      "link": {
+        "text": "See the shutter collections",
+        "href": "/shutters/"
+      }
+    },
+    "visit": {
+      "heading": "A good fit makes a difference.",
+      "paragraphs": [
+        "A shade or shutter should look right and open and close smoothly. We measure in several places across and down each window, since an opening can vary from one side to the other.",
+        "John began as an installer, and that experience shapes how we help you choose. For a glass door, for example, we consider where the treatment sits when it’s open and how comfortably you can use the doorway."
+      ],
+      "link": {
+        "text": "How we measure and install window treatments",
+        "href": "/services/window-treatment-installation/"
+      },
+      "guide": {
+        "text": "Read our guide to window treatments for large windows",
+        "href": "/blog/how-to-choose-window-treatments-for-large-windows/"
+      }
+    },
+    "questions_heading": "Questions about getting started",
+    "faqs": [
+      {
+        "question": "Do you offer in-home consultations in Hidden Hills?",
+        "answer": "Yes. We serve both Hidden Hills and Calabasas from our Woodland Hills showroom. You can request a home visit to compare samples in your rooms and talk through the options."
+      },
+      {
+        "question": "Can I visit the showroom first?",
+        "answer": "Yes. Our showroom is at 22311 Ventura Blvd #101 in Woodland Hills. Visits are by appointment, Monday–Saturday, 9 a.m.–5 p.m. Call or use the contact form to arrange a time.",
+        "link": {
+          "text": "Plan a showroom visit",
+          "href": "/contact/#appointment-form"
+        }
+      },
+      {
+        "question": "Can you help if I’m only changing one room?",
+        "answer": "Absolutely. John welcomes single-window projects as well as whole-home updates. We can help you find something that works with the furniture and window treatments you’re keeping."
+      }
+    ],
+    "contact_heading": "Let’s find a starting point.",
+    "contact_text": "Tell us what you’re thinking about for your Calabasas or Hidden Hills home. Choose an in-home consultation or a showroom visit, whichever suits you."
   }
 ]

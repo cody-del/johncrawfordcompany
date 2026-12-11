@@ -165,7 +165,7 @@ requireThat(!/\bZIP\b|\b\d{5}\b/i.test(areaMain), 'Keep ZIP codes out of the ser
 for (const region of serviceAreas.regions) {
   requireThat(areaHtml.includes(`id="${region.id}-heading"`) && areaHtml.includes(region.heading.replaceAll('&', '&amp;')), `Service area region missing: ${region.heading}`);
   for (const place of region.communities) {
-    const location = locations.find(location => location.name === place);
+    const location = locations.find(location => (location.areas_served || [location.name]).includes(place));
     const expected = location ? `<a href="${location.slug}">${place}</a>` : place;
     requireThat(areaHtml.includes(`<li class="area-place">${expected}</li>`), `Service area community or published destination missing: ${place}`);
   }
@@ -177,7 +177,9 @@ for (const location of locations) {
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '[]');
   const service = graph.find(entity => entity['@type'] === 'Service');
   const page = graph.find(entity => entity['@type'] === 'WebPage');
-  requireThat(service?.areaServed?.name === `${location.name}, California`, `${location.slug}: describe the actual service area`);
+  const served = [service?.areaServed].flat().map(place => place?.name);
+  const expectedAreas = (location.areas_served || [location.name]).map(place => `${place}, California`);
+  requireThat(served.length === expectedAreas.length && expectedAreas.every(place => served.includes(place)), `${location.slug}: describe every actual service area`);
   requireThat(page?.publisher?.address?.addressLocality === 'Woodland Hills' && page?.publisher?.address?.streetAddress === '22311 Ventura Blvd #101', `${location.slug}: use the real Woodland Hills showroom, not an invented branch`);
   requireThat(main.includes('Appointment Only') && main.includes(hours.display), `${location.slug}: show the verified appointment hours`);
 }

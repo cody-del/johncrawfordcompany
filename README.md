@@ -11,7 +11,7 @@ The live site is https://www.johncrawfordcompany.com/, served by the Netlify sit
 - `/about/`, `/contact/`: company story and contact form design.
 - `/blog/`: blog hub, linked from the footer's Company column.
 - `/blog/how-to-choose-window-treatments-for-large-windows/`: guide with a product comparison table and contextual product and consultation links.
-- `/service-areas/woodland-hills/`, `/service-areas/bell-canyon/`: local pages for the Woodland Hills showroom and in-home service in Bell Canyon, linked from Areas We Serve.
+- `/service-areas/woodland-hills/`, `/service-areas/bell-canyon/`, `/service-areas/calabasas/`: local pages for the Woodland Hills showroom and in-home service in Bell Canyon, Calabasas and Hidden Hills, linked from Areas We Serve. Calabasas and Hidden Hills share one page.
 - `/services/blind-shade-repair/`, `/services/consultation-measuring/`, `/services/window-treatment-installation/`, `/services/commercial-window-treatments/`, `/upholstery/`: service pages based on the call and intake.
 - `/accessibility/`, `/privacy/`, `/terms/`: website assistance, privacy information and website terms of service.
 
@@ -35,7 +35,7 @@ npm run preview:site  # serves _site/ (minified files) at http://127.0.0.1:4318/
 - `content/`: approved public product copy and freshly written image alternatives.
 - `scripts/build-hubs.py`: regenerates hub HTML from the public copy and homepage navigation/footer.
 - `scripts/build-blog.py`: generates articles from `content/blog-posts.json`, including article metadata, breadcrumbs and BlogPosting structured data.
-- `scripts/build-locations.py`: builds the local service pages from `content/location-pages.json`, using the real Woodland Hills business identity and a separate service area for each page.
+- `scripts/build-locations.py`: builds the local service pages from `content/location-pages.json`, using the real Woodland Hills business identity. Optional `areas_served` lists let one page cover multiple communities in the hub links and Service structured data.
 - `scripts/check-site.mjs`, `scripts/check-hubs.mjs`: metadata, headings, assets, contact and route checks.
 - `scripts/check-customer-copy.py`: blocks recognizable internal writer notes and unfinished copy before publication.
 

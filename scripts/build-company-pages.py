@@ -249,7 +249,8 @@ def linked_intro(page):
 
 def service_areas_body(page):
     regions = []
-    destinations = {location['name']: location['slug'] for location in LOCATION_PAGES}
+    destinations = {place: location['slug'] for location in LOCATION_PAGES
+                    for place in location.get('areas_served', [location['name']])}
     for index, region in enumerate(page['regions']):
         places = ''.join('<li class="area-place">' +
                          (f'<a href="{e(destinations[place])}">{e(place)}</a>' if place in destinations else e(place)) +
