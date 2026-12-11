@@ -229,22 +229,26 @@ def contact_body(page):
       <div class="company-showroom-info"><h2 id="showroom-heading">{e(page['showroom_heading'])}</h2><p>{e(page['showroom'])}</p>{contact_details()}</div>
     </div><div class="container company-showroom-areas"><p>{e(page['areas'])}</p></div></section>
     <section class="section company-help" aria-labelledby="repair-heading"><div class="container company-help-grid">
-      <h2 id="repair-heading">{e(page['repair_heading'])}</h2><div class="company-prose"><p>{e(page['repair'])}</p>
-      <p>Learn more about <a href="/services/blind-shade-repair/">blind and shade repair in Woodland Hills</a>, including the repair request form for photos.</p>
+      <h2 id="repair-heading">{e(page['repair_heading'])}</h2><div class="company-prose"><p>{linked_copy(page['repair'], page.get('repair_links', []))}</p>
+      <p>Learn more about our <a href="/services/blind-shade-repair/">blind and shade repair service</a>.</p>
       <a class="text-link" href="mailto:john@johncrawford.com?subject=Window%20treatment%20repair">Email us about a repair</a>
       <nav class="company-product-links" aria-label="Explore window treatments"><a href="/shades/">Shades</a><a href="/blinds/">Blinds</a><a href="/shutters/">Shutters</a><a href="/drapery/">Drapery</a><a href="/motorized-shades/">Motorized shades</a></nav></div>
     </div></section>
     </main>'''
 
 
-def linked_intro(page):
-    html = e(page['intro'])
-    for link in page.get('intro_links', []):
+def linked_copy(text, links):
+    html = e(text)
+    for link in links:
         text = e(link['text'])
         if text not in html:
-            raise ValueError(f'Intro link text not found: {link["text"]}')
+            raise ValueError(f'Content link text not found: {link["text"]}')
         html = html.replace(text, f'<a href="{e(link["href"])}">{text}</a>', 1)
     return html
+
+
+def linked_intro(page):
+    return linked_copy(page['intro'], page.get('intro_links', []))
 
 
 def service_areas_body(page):

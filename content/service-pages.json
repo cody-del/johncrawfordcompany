@@ -66,7 +66,7 @@
       },
       {
         "question": "What if I don’t know the brand or how old it is?",
-        "answer": "Send the details you do have. A photo of the whole treatment, any visible label and the problem area can help. An approximate purchase date or the name of the original seller is useful, but you can start the conversation without them."
+        "answer": "Send what you do know. Photos of the whole treatment, any visible label and the problem area can help us identify it. You can leave the purchase details blank if you’re unsure."
       },
       {
         "question": "Can you help with older blinds or shades?",
@@ -82,7 +82,7 @@
       }
     ],
     "contact_heading": "Let’s find out what your blind or shade needs.",
-    "contact_text": "Email John a few photos and a short description, or call to explain the problem. From Woodland Hills, we help customers across Los Angeles and nearby Valley communities find out whether a repair is possible.",
+    "contact_text": "Start with the repair request form above to describe the problem and add photos. If you’d prefer, you can email John or call to talk it through. From Woodland Hills, we help customers across Los Angeles and nearby Valley communities.",
     "related": [
       {
         "text": "Repair inquiry form",
@@ -123,13 +123,19 @@
           ]
         }
       ]
-    }
+    },
+    "contact_links": [
+      {
+        "text": "repair request form",
+        "href": "#repair-inquiry"
+      }
+    ]
   },
   {
     "id": "consultation",
     "name": "Consultation & measuring",
     "slug": "/services/consultation-measuring/",
-    "title": "In-Home Consultation & Measuring | John Crawford Co.",
+    "title": "In-Home Window Treatment Consultation | John Crawford",
     "description": "In-home window treatment consultations in Los Angeles. We bring samples to your home, help you compare options and take measurements for your project.",
     "heading": "In-home consultation & measuring",
     "intro": "We come to your home with window treatment samples, take measurements and help you work through the choices in the rooms you’re furnishing. We’re happy to help whether you’re starting with one window or planning several rooms.",
@@ -197,7 +203,7 @@
     "faqs": [
       {
         "question": "What does an in-home consultation include?",
-        "answer": "The visit includes bringing samples to your home, discussing your windows and taking measurements for your project. Contact us to arrange a time."
+        "answer": "We bring samples, talk through your rooms and take professional measurements."
       },
       {
         "question": "Do I need to choose a product before we meet?",
@@ -348,7 +354,7 @@
       },
       {
         "question": "Can you help with motorized and hardwired shades?",
-        "answer": "We install compatible motorized treatments and help with control and hub setup. If the arrangement requires electrical work, we can discuss coordination with your electrician."
+        "answer": "We install compatible motorized treatments and set up the controls. If electrical work is needed, we can discuss coordination with your electrician."
       },
       {
         "question": "How long will installation take?",

@@ -38,11 +38,17 @@
           },
           {
             "title": "Cellular and honeycomb shades",
-            "text": "Cellular fabric adds insulation at the window. Compare traditional honeycomb folds with Sonnette® Cellular Roller Shades, which roll up into the headrail.",
+            "text": "Cellular fabric adds insulation at the window. Compare traditional honeycomb folds with Sonnette® Cellular Roller Shades, which roll up into the headrail. Our cellular vs. roller shades guide explains how the two styles differ.",
             "collections": [
               "Duette® Honeycomb Shades",
               "Applause® Cellular Shades",
               "Sonnette® Cellular Roller Shades"
+            ],
+            "links": [
+              {
+                "text": "cellular vs. roller shades guide",
+                "href": "/blog/cellular-shades-vs-roller-shades/"
+              }
             ]
           },
           {
@@ -154,7 +160,7 @@
   {
     "name": "Blinds",
     "slug": "/blinds/",
-    "title_tag": "Custom Blinds in Los Angeles & Woodland Hills | John Crawford Company",
+    "title_tag": "Custom Blinds in Los Angeles | John Crawford Company",
     "meta_description": "Find custom blinds in Los Angeles at John Crawford Company in Woodland Hills. Compare Hunter Douglas wood, faux wood, metal and vertical blinds, measured and installed for you.",
     "sections": [
       {
@@ -217,7 +223,7 @@
       {
         "title": "A good fit makes blinds look and work better",
         "paragraphs": [
-          "A window handle or shallow frame can affect which blind fits. We measure at several points and check the mounting space and clearance, including room for the blind to tilt, lift or draw to the side. For sliding doors, we also look at where the treatment gathers when it’s open.",
+          "A blind should sit evenly and open smoothly. We measure at several points and check the space it needs to tilt, lift or draw to the side. For sliding doors, we also look at where the treatment gathers when it’s open.",
           "For a broad window or sliding door, see our guide to choosing window treatments for large windows."
         ],
         "id": "the-fit-matters-when-you-open-the-window",
@@ -246,7 +252,13 @@
         "faqs": [
           {
             "question": "What's the difference between wood and faux wood blinds?",
-            "answer": "Wood blinds have natural grain and painted or stained finishes. EverWood® Faux Wood Blinds offer a wood-style look and are designed to stand up to humidity and sunlight. They’re worth considering for a bathroom or sunroom."
+            "answer": "Wood blinds have natural grain and painted or stained finishes. EverWood® Faux Wood Blinds offer a wood-style look and are designed to stand up to humidity and sunlight. They’re worth considering for a bathroom or sunroom. Our wood vs. faux wood blinds guide compares the two materials in more detail.",
+            "links": [
+              {
+                "text": "wood vs. faux wood blinds guide",
+                "href": "/blog/wood-vs-faux-wood-blinds/"
+              }
+            ]
           },
           {
             "question": "Can blinds make a bedroom completely dark?",
@@ -264,15 +276,11 @@
           },
           {
             "question": "Can you repair a blind I already own?",
-            "answer": "We repair some blinds, including selected outside brands, when suitable parts are available. Tell us what’s broken and email us photos. We’ll review the product’s condition and parts availability to see whether repair is worth considering.",
+            "answer": "We repair some blinds, including selected outside brands, when suitable parts are available. Use our repair request form to describe the problem and upload photos. We’ll review the treatment’s condition and parts availability to see whether repair is worth considering.",
             "links": [
               {
-                "text": "We repair some blinds",
-                "href": "/services/blind-shade-repair/"
-              },
-              {
-                "text": "email us photos",
-                "href": "mailto:john@johncrawford.com"
+                "text": "repair request form",
+                "href": "/services/blind-shade-repair/#repair-inquiry"
               }
             ]
           }
@@ -350,9 +358,13 @@
       {
         "title": "Plantation shutters in Los Angeles homes",
         "paragraphs": [
-          "We measure and install plantation shutters in Los Angeles neighborhoods across the San Fernando Valley, from Woodland Hills and Tarzana to Encino, Sherman Oaks and Studio City. We also work in Calabasas, the Conejo Valley, Simi Valley and the Santa Clarita Valley.",
-          "Strong sunlight is part of the choice here. For a sunny room, compare Palm Beach™ Polysatin™ Vinyl Shutters, made to withstand strong sunlight and moisture, with wood and composite shutters. Tilting the louvers lets you cut glare through the day without opening the panels.",
-          "See shutter materials, finishes and louver sizes at our Woodland Hills showroom on Ventura Boulevard, or we can bring samples to your home and measure during an in-home consultation."
+          "We measure and install plantation shutters in Los Angeles neighborhoods across the San Fernando Valley, from Woodland Hills and Tarzana to Encino, Sherman Oaks and Studio City. We also work in Calabasas, the Conejo Valley, Simi Valley and the Santa Clarita Valley."
+        ],
+        "links": [
+          {
+            "text": "Calabasas",
+            "href": "/service-areas/calabasas/"
+          }
         ]
       },
       {
@@ -391,10 +403,6 @@
           {
             "question": "Do you install plantation shutters in Los Angeles?",
             "answer": "Yes. We measure and install plantation shutters for homes in Woodland Hills and across the San Fernando Valley, Calabasas, the Conejo Valley, Simi Valley and the Santa Clarita Valley. If your community isn't on our list of service areas, give us a call."
-          },
-          {
-            "question": "Which shutter material suits a sunny room?",
-            "answer": "Palm Beach™ Polysatin™ Vinyl Shutters are made to withstand strong sunlight and moisture, so they are worth comparing for sunny rooms and bathrooms. Wood and composite shutters are the other options, and we can show you all three side by side."
           }
         ]
       },

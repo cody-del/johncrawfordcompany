@@ -43,6 +43,12 @@
     "showroom": "Schedule a visit to see materials and finishes in person, and bring your questions. We can talk through the light, privacy and style you're looking for.",
     "areas": "From our Woodland Hills showroom, we work with customers across Los Angeles and nearby Valley communities, including Calabasas, Hidden Hills, West Hills, Tarzana and Encino.",
     "repair_heading": "Need help with an existing treatment?",
-    "repair": "Email a photo and a short description of what's happening. We'll review the product and available parts to see whether we can help with a repair. If you're considering a replacement, we can talk through those options, too."
+    "repair": "Use our repair request form to describe the problem and add photos. We’ll review the treatment and available parts to see whether a repair may be possible. You can also email John or call if you’d prefer to talk first.",
+    "repair_links": [
+      {
+        "text": "repair request form",
+        "href": "/services/blind-shade-repair/#repair-inquiry"
+      }
+    ]
   }
 }
