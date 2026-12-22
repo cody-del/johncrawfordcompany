@@ -4,7 +4,7 @@
     "css_class": "location",
     "slug": "/service-areas/woodland-hills/",
     "title": "Window Treatments in Woodland Hills | John Crawford",
-    "description": "Compare custom blinds, shades, shutters and drapery at our Woodland Hills showroom. We’re an authorized Hunter Douglas dealer with in-home consultations.",
+    "description": "Compare custom blinds, shades, shutters and drapery at our Woodland Hills showroom or in your home. We’re an authorized Hunter Douglas dealer.",
     "heading": "Custom window treatments in Woodland Hills",
     "intro": "Arrange a visit to our Woodland Hills showroom on Ventura Boulevard to compare fabrics and finishes in person. We’re happy to help with one window or a whole home.",
     "hero_image": {
@@ -28,14 +28,14 @@
       "image_link": {"text": "Explore Palm Beach™ vinyl shutters", "href": "/shutters/#hunter-douglas-palm-beach-polysatin-shutters"}
     },
     "products_heading": "Blinds, shades, shutters and drapery in Woodland Hills",
-    "products_intro": "We’re an authorized Hunter Douglas dealer, and we also carry Alta window treatments. Start with the look you like, then compare the fabrics, materials and controls available for your windows.",
+    "products_intro": "We’re an authorized Hunter Douglas dealer and also carry Alta window treatments. Start with the look you like, then compare the fabrics, materials and controls available for your windows.",
     "products": [
       {"title": "Shades", "text": "Compare roller, honeycomb, Roman, woven wood and sheer shades for daylight, privacy and texture.", "href": "/shades/"},
       {"title": "Plantation shutters", "text": "Compare wood, composite and vinyl plantation shutters to find a finish and style you like.", "href": "/shutters/"},
       {"title": "Blinds", "text": "Explore wood, faux wood and metal blinds, along with vertical options for broad windows and doors.", "href": "/blinds/"},
       {"title": "Drapery", "text": "Explore fabrics and hardware for custom drapery, on its own or layered with a shade.", "href": "/drapery/"},
       {"title": "Motorized shades", "text": "Learn about motorized shade options and how we handle installation and setup.", "href": "/motorized-shades/"},
-      {"title": "Blind and shade repair", "text": "Have a blind or shade that won’t tilt, lift or stop where you want it? Send photos, and we’ll review the product and the parts available.", "href": "/services/blind-shade-repair/"}
+      {"title": "Blind and shade repair", "text": "Send photos of a blind that won’t tilt or a shade that stops halfway. John will look at the product and the parts available.", "href": "/services/blind-shade-repair/"}
     ],
     "visit": {
       "heading": "Prefer to compare samples at home?",
@@ -52,7 +52,7 @@
     "questions_heading": "Planning a visit or a project",
     "faqs": [
       {"question": "Do I need an appointment for the showroom?", "answer": "Yes. Our Woodland Hills showroom is open by appointment, Monday–Saturday, 9 a.m.–5 p.m. Call or use the contact form to request a showroom visit, and we’ll arrange a time with you."},
-      {"question": "Are you a Hunter Douglas dealer in Woodland Hills?", "answer": "Yes. John Crawford Company is an authorized Hunter Douglas dealer. At our Woodland Hills showroom, you can compare Hunter Douglas and Alta blinds, shades and shutters alongside drapery fabrics, or we can bring samples to your home.", "link": {"text": "Book an in-home consultation", "href": "/services/consultation-measuring/"}},
+      {"question": "Are you a Hunter Douglas dealer in Woodland Hills?", "answer": "Yes. John Crawford Company is an authorized Hunter Douglas dealer. Visit our Woodland Hills showroom to see Hunter Douglas and Alta blinds, shades and shutters, and drapery fabrics. Or we can bring samples to your home.", "link": {"text": "Book an in-home consultation", "href": "/services/consultation-measuring/"}},
       {"question": "Can you help with just one window?", "answer": "Yes. John has always welcomed single-window projects. You can come to us for one blind, a room you’re updating or window treatments for a whole home."},
       {"question": "Do you install plantation shutters in Woodland Hills?", "answer": "Yes. We measure and install wood, composite and vinyl plantation shutters, and you can compare finishes and louver sizes at the showroom before you choose.", "link": {"text": "Plantation shutters in Los Angeles", "href": "/shutters/"}},
       {"question": "What if I need a blind or shade repaired?", "answer": "We review the product, its condition and the parts available to see whether a repair is possible. The repair request form lets you describe the problem and attach photos.", "link": {"text": "Send a blind or shade repair request", "href": "/services/blind-shade-repair/#repair-inquiry"}}
