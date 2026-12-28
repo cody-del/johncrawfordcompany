@@ -113,9 +113,10 @@ export async function submitLead(data, {fetcher = fetch, rateLimited = () => fal
   contact.customFields = [{id: INQUIRY_DETAILS_FIELD_ID, fieldValue: submissionDetails()}, ...customFields];
   // The tags start GHL's alert workflow, and its repair email shows the Repair request photos
   // field. With photos, tag the contact only after they are saved, so the email includes them.
+  // Tags never go in the upsert: it replaces a returning contact's whole tag list. The tags
+  // call only adds.
   const tags = contact.tags;
-  const tagAfterPhotos = photos.length > 0;
-  if (tagAfterPhotos) delete contact.tags;
+  delete contact.tags;
 
   const headers = {Authorization: `Bearer ${token}`, Version: GHL_VERSION, 'Content-Type': 'application/json', Accept: 'application/json'};
   let contactId;
@@ -147,6 +148,9 @@ export async function submitLead(data, {fetcher = fetch, rateLimited = () => fal
       note.push('Repair photos: upload failed. Please follow up with the customer for their photos.');
     }
   }
+  // The alert reads the contact's fields, not the note. Without photos to wait for, tag right
+  // away, alongside the note, so the visitor doesn't wait longer.
+  const tagging = photos.length ? null : addTags(contactId, contact, tags, {fetcher, headers});
   // The contact is in GHL by now, so a failed note is logged but the lead still counts.
   let noteFailed = false;
   try {
@@ -162,7 +166,7 @@ export async function submitLead(data, {fetcher = fetch, rateLimited = () => fal
     noteFailed = true;
     console.error(`[lead] GHL note request failed: ${error.name}`);
   }
-  if (tagAfterPhotos) await addTags(contactId, contact, tags, {fetcher, headers});
+  await (tagging ?? addTags(contactId, contact, tags, {fetcher, headers}));
   const warning = noteFailed
     ? data.form === 'repair'
       ? `We received your contact details, but couldn’t save all of your repair information. Please call ${PHONE} or email john@johncrawford.com.`
@@ -171,8 +175,9 @@ export async function submitLead(data, {fetcher = fetch, rateLimited = () => fal
   return {status: 200, body: {success: true, contactId, ...(warning ? {warning} : {})}};
 }
 
-// Adds the lead tags that start GHL's alert workflow. A second try goes through the upsert,
-// because an untagged lead would reach GHL without anyone being alerted.
+// Adds the lead tags that start GHL's alert workflow, keeping any the contact already has.
+// A second try goes through the upsert: it drops a returning contact's other tags, but an
+// untagged lead would reach GHL without anyone being alerted.
 async function addTags(contactId, contact, tags, {fetcher, headers}) {
   const attempts = [
     [`${GHL_API}/contacts/${encodeURIComponent(contactId)}/tags`, {tags}],

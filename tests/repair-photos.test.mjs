@@ -198,11 +198,12 @@ test('the verified photo contract accepts five photos and exactly 650 KiB per ph
   assert.match(note, /Photos selected: 5\nRepair photos: 5 saved/);
 });
 
-test('a repair request without photos is tagged in the first save, as before', async () => {
+test('a repair request without photos is tagged right after the first save', async () => {
   const {calls, fetcher} = mockGhl();
   assert.equal((await submitLead(data, {env, fetcher})).body.success, true);
-  assert.deepEqual(JSON.parse(calls[0].init.body).tags, ['website-lead', 'website-repair-request']);
-  assert.ok(!calls.some(call => call.url.endsWith('/tags')));
+  assert.equal(JSON.parse(calls[0].init.body).tags, undefined);
+  assert.equal(calls[1].url, `${GHL_API}/contacts/repair-contact/tags`);
+  assert.deepEqual(JSON.parse(calls[1].init.body), {tags: ['website-lead', 'website-repair-request']});
 });
 
 test('tags still reach the contact when the photo upload fails', async () => {

@@ -32,6 +32,8 @@ function ghl({upsert = {status: 200, body: {contact: {id: 'c-1'}}}, note = {stat
   };
   return {calls, fetcher};
 }
+const noteOf = calls => calls.find(call => call.url.endsWith('/notes')).body.body;
+const tagsOf = calls => calls.find(call => call.url === `${GHL_API}/contacts/c-1/tags`).body.tags;
 
 test('a contact-page lead maps each answer once and keeps the complete workflow note', async () => {
   const {calls, fetcher} = ghl();
@@ -40,7 +42,7 @@ test('a contact-page lead maps each answer once and keeps the complete workflow 
   assert.equal(calls[0].url, `${GHL_API}/contacts/upsert`);
   assert.deepEqual(calls[0].body, {
     locationId: 'loc-test', firstName: 'Ada', lastName: 'Lovelace', phone: '+18185550142', email: 'ada@example.com',
-    source: 'Website: Contact page', tags: ['website-lead', 'showroom-appointment'], postalCode: '91364',
+    source: 'Website: Contact page', postalCode: '91364',
     customFields: [
       {id: 'INk19lHx5XU2HQQhdFNQ', fieldValue: expectedSubmission},
       {id: '2I2MvrMS6CKqDxaKLzYv', fieldValue: 'Shutters'},
@@ -48,8 +50,22 @@ test('a contact-page lead maps each answer once and keeps the complete workflow 
       {id: 'FrUjsXAor23MmsUeT3c4', fieldValue: 'Three bedroom windows.\nPrefer mornings.'},
     ],
   });
-  assert.equal(calls[1].url, `${GHL_API}/contacts/c-1/notes`);
-  assert.equal(calls[1].body.body, expectedSubmission);
+  assert.deepEqual(tagsOf(calls), ['website-lead', 'showroom-appointment']);
+  assert.equal(noteOf(calls), expectedSubmission);
+});
+
+// A stand-in for GHL's documented behaviour: tags in an upsert replace the contact's list,
+// the tags call adds to it.
+test('a returning contact keeps the tags it already had', async () => {
+  let saved = ['customer', 'sms-transactional-opt-in'];
+  const fetcher = async (url, init) => {
+    const body = JSON.parse(init.body);
+    if (url.endsWith('/contacts/upsert') && body.tags) saved = body.tags;
+    if (url.endsWith('/tags')) saved = [...new Set([...saved, ...body.tags])];
+    return Response.json({contact: {id: 'c-1'}});
+  };
+  assert.equal((await submitLead(contact(), {fetcher, env, now})).status, 200);
+  assert.deepEqual(saved, ['customer', 'sms-transactional-opt-in', 'website-lead', 'showroom-appointment']);
 });
 
 test('all product choices save their readable label in the same Product interest field', async () => {
@@ -64,7 +80,7 @@ test('all product choices save their readable label in the same Product interest
       {id: '2I2MvrMS6CKqDxaKLzYv', fieldValue: label},
     ]);
     assert.equal(new Set(fields.map(field => field.id)).size, fields.length);
-    assert.match(calls[1].body.body, new RegExp(`Product interest: ${label}\\n`));
+    assert.match(noteOf(calls), new RegExp(`Product interest: ${label}\\n`));
   }
 });
 
@@ -78,7 +94,7 @@ test('both appointment choices map to the existing radio field and keep their ro
     assert.deepEqual(calls[0].body.customFields.find(field => field.id === 'SKg45GOfgzh35A9YFPXF'), {
       id: 'SKg45GOfgzh35A9YFPXF', fieldValue: label,
     });
-    assert.deepEqual(calls[0].body.tags, ['website-lead', tag]);
+    assert.deepEqual(tagsOf(calls), ['website-lead', tag]);
   }
 });
 
@@ -89,9 +105,9 @@ test('an omitted appointment choice does not clear an existing contact preferenc
     const fields = calls[0].body.customFields;
     assert.equal(fields.length, 3);
     assert.ok(!fields.some(field => field.id === 'SKg45GOfgzh35A9YFPXF'));
-    assert.deepEqual(calls[0].body.tags, ['website-lead']);
-    assert.doesNotMatch(calls[1].body.body, /I’d like to schedule/);
-    assert.equal(fields[0].fieldValue, calls[1].body.body);
+    assert.deepEqual(tagsOf(calls), ['website-lead']);
+    assert.doesNotMatch(noteOf(calls), /I’d like to schedule/);
+    assert.equal(fields[0].fieldValue, noteOf(calls));
   }
 });
 
@@ -99,10 +115,10 @@ test('a repair lead skips blank optional answers', async () => {
   const {calls, fetcher} = ghl();
   assert.equal((await submitLead(repair(), {fetcher, env, now})).status, 200);
   assert.equal(calls[0].body.source, 'Website: Repair page');
-  assert.deepEqual(calls[0].body.tags, ['website-lead', 'website-repair-request']);
-  assert.equal(calls[1].body.body, 'John Crawford form submission: Website repair request\nSource: Website: Repair page\nName: Ada Lovelace\nPhone: +18185550142\nEmail: ada@example.com\nWhat’s broken: Cord snapped on a cellular shade.\nBought from: Costco\nZIP code: 91367\nService SMS opt-in: No\nPromotional SMS opt-in: No\nSMS consent captured 2026-11-25T17:30:00.000Z from /services/blind-shade-repair/\nPhotos selected: 0');
+  assert.deepEqual(tagsOf(calls), ['website-lead', 'website-repair-request']);
+  assert.equal(noteOf(calls), 'John Crawford form submission: Website repair request\nSource: Website: Repair page\nName: Ada Lovelace\nPhone: +18185550142\nEmail: ada@example.com\nWhat’s broken: Cord snapped on a cellular shade.\nBought from: Costco\nZIP code: 91367\nService SMS opt-in: No\nPromotional SMS opt-in: No\nSMS consent captured 2026-11-25T17:30:00.000Z from /services/blind-shade-repair/\nPhotos selected: 0');
   assert.deepEqual(calls[0].body.customFields, [
-    {id: 'INk19lHx5XU2HQQhdFNQ', fieldValue: calls[1].body.body},
+    {id: 'INk19lHx5XU2HQQhdFNQ', fieldValue: noteOf(calls)},
     {id: 'OfVLHC3hwaE9autFcPpz', fieldValue: 'Cord snapped on a cellular shade.'},
     {id: 'mPeAbxuP1EXJ5FRkmD7K', fieldValue: 'Costco'},
   ]);
@@ -119,24 +135,24 @@ test('repair purchase dates stay date-only and invalid calendar dates never reac
   assert.deepEqual(calls[0].body.customFields.find(field => field.id === 'RuaSSSqBjgysltRF496w'), {
     id: 'RuaSSSqBjgysltRF496w', fieldValue: '2024-02-29',
   });
-  assert.match(calls[1].body.body, /Bought: 2024-02-29\n/);
+  assert.match(noteOf(calls), /Bought: 2024-02-29\n/);
 });
 
 test('blank optional repair answers do not clear existing purchase fields', async () => {
   const {calls, fetcher} = ghl();
   assert.equal((await submitLead(repair({'purchased-when': '', 'purchased-from': ''}), {fetcher, env})).status, 200);
   assert.deepEqual(calls[0].body.customFields.map(field => field.id), ['INk19lHx5XU2HQQhdFNQ', 'OfVLHC3hwaE9autFcPpz']);
-  assert.doesNotMatch(calls[1].body.body, /Bought/);
+  assert.doesNotMatch(noteOf(calls), /Bought/);
 });
 
 test('a product-hub lead names its page and always writes the notification note', async () => {
   const {calls, fetcher} = ghl();
   const result = await submitLead({form: 'consultation', page: '/motorized-shades/', ...person}, {fetcher, env});
   assert.equal(result.status, 200);
-  assert.equal(calls.length, 2);
-  assert.match(calls[1].body.body, /^John Crawford form submission: Website lead\nSource: Website: Motorized Shades page/);
+  assert.equal(calls.length, 3);
+  assert.match(noteOf(calls), /^John Crawford form submission: Website lead\nSource: Website: Motorized Shades page/);
   assert.equal(calls[0].body.source, 'Website: Motorized Shades page');
-  assert.deepEqual(calls[0].body.tags, ['website-lead']);
+  assert.deepEqual(tagsOf(calls), ['website-lead']);
 });
 
 test('missing or invalid answers never reach GHL', async () => {

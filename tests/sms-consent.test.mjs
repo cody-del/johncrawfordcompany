@@ -139,6 +139,7 @@ function ghl() {
   return {calls, fetcher};
 }
 const noteOf = calls => calls.find(call => call.url.endsWith('/notes')).body.body;
+const tagsOf = calls => calls.find(call => call.url.endsWith('/tags')).body.tags;
 const smsLines = (service, promo, path) => `Service SMS opt-in: ${service}\nPromotional SMS opt-in: ${promo}\nSMS consent captured 2026-11-25T17:30:00.000Z from ${path}`;
 
 test('each SMS box adds only its own tag and the note records Yes/No with a timestamp', async () => {
@@ -150,7 +151,7 @@ test('each SMS box adds only its own tag and the note records Yes/No with a time
   ]) {
     const {calls, fetcher} = ghl();
     assert.equal((await submitLead(hub({smsTransactionalOptIn: service, smsMarketingOptIn: promo}), {fetcher, env, now})).status, 200);
-    assert.deepEqual(calls[0].body.tags, ['website-lead', ...tags]);
+    assert.deepEqual(tagsOf(calls), ['website-lead', ...tags]);
     const lines = smsLines(service ? 'Yes' : 'No', promo ? 'Yes' : 'No', '/shutters/');
     assert.ok(noteOf(calls).endsWith(lines), noteOf(calls));
     assert.ok(noteOf(calls).startsWith('John Crawford form submission: Website lead\nSource: Website: Shutters page\n'));
@@ -162,7 +163,7 @@ test('only a literal true is consent; strings, missing values and junk are recor
   for (const value of ['true', 'on', 1, 'yes', null, undefined, {}]) {
     const {calls, fetcher} = ghl();
     assert.equal((await submitLead(hub({smsTransactionalOptIn: value, smsMarketingOptIn: value}), {fetcher, env, now})).status, 200);
-    assert.deepEqual(calls[0].body.tags, ['website-lead']);
+    assert.deepEqual(tagsOf(calls), ['website-lead']);
     assert.ok(noteOf(calls).endsWith(smsLines('No', 'No', '/shutters/')));
   }
   const {calls, fetcher} = ghl();
@@ -178,7 +179,7 @@ test('JSON through the HTTP handler: the booleans reach the tags and note', asyn
     body: JSON.stringify({...hub({page: '/contact/', form: 'contact', product: 'shades', 'postal-code': '91364', message: 'Hi'}), smsTransactionalOptIn: false, smsMarketingOptIn: true}),
   }));
   assert.equal(response.status, 200);
-  assert.deepEqual(calls[0].body.tags, ['website-lead', 'sms-marketing-opt-in']);
+  assert.deepEqual(tagsOf(calls), ['website-lead', 'sms-marketing-opt-in']);
   assert.ok(noteOf(calls).endsWith(smsLines('No', 'Yes', '/contact/')));
 });
 
@@ -199,11 +200,11 @@ test('multipart repair with photos: text "true"/"false" become the right tags, s
   }
 });
 
-test('without photos the SMS tags go on the first save with the lead tags, before the note', async () => {
+test('without photos the SMS tags go with the lead tags, right after the first save', async () => {
   const {calls, fetcher} = ghl();
   assert.equal((await submitLead(repair({smsTransactionalOptIn: true, smsMarketingOptIn: true}), {fetcher, env, now})).status, 200);
-  assert.deepEqual(calls.map(call => new URL(call.url).pathname), ['/contacts/upsert', '/contacts/c-1/notes']);
-  assert.deepEqual(calls[0].body.tags, ['website-lead', 'website-repair-request', 'sms-transactional-opt-in', 'sms-marketing-opt-in']);
+  assert.deepEqual(calls.map(call => new URL(call.url).pathname), ['/contacts/upsert', '/contacts/c-1/tags', '/contacts/c-1/notes']);
+  assert.deepEqual(tagsOf(calls), ['website-lead', 'website-repair-request', 'sms-transactional-opt-in', 'sms-marketing-opt-in']);
 });
 
 // Matches the approved Shenandoah package: every sample names the brand and carries STOP and HELP,
