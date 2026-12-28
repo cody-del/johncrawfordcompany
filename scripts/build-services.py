@@ -114,7 +114,7 @@ def repair_form():
         <p class="hub-form-required">Your name, phone, email, ZIP code and a description of the problem are required.</p>
         ''' + sms_consent('repair') + '''
         <div class="lead-form-trap" aria-hidden="true"><label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn-primary" type="submit">Request repair help</button>
+        <button class="btn btn-primary" type="submit" disabled>Request repair help</button>
       </div>
       <p class="lead-form-status" role="status" tabindex="-1"></p>
       <p class="hub-form-notice" id="repair-form-notice">We use your details and photos to review your repair inquiry. <a href="/privacy/">Privacy Policy</a>.</p>

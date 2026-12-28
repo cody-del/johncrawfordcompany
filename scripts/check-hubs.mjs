@@ -6,10 +6,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const errors = [];
 const requireThat = (condition, message) => { if (!condition) errors.push(message); };
-// A form app.js sends to /api/lead: enabled, one submit button, the hidden bot trap
-// and a status line. netlify/lib/site.mjs lists what each kind sends to GHL.
+// A form app.js sends to /api/lead: enabled fields, one submit button, the hidden bot trap
+// and a status line. The button can be off in the HTML, since app.js turns it on.
+// netlify/lib/site.mjs lists what each kind sends to GHL.
 const isLeadForm = (form, kind) => form.includes(`data-lead-form="${kind}"`)
-  && !/\bdisabled\b|action=|data-netlify|does not accept submissions/.test(form.replace(/<input[^>]*type="file"[^>]*>/g, ''))
+  && !/\bdisabled\b|action=|data-netlify|does not accept submissions/.test(form.replace(/<input[^>]*type="file"[^>]*>|<button[^>]*type="submit"[^>]*>/g, ''))
   && (form.match(/type="submit"/g) || []).length === 1 && form.includes('name="website"') && form.includes('class="lead-form-status"');
 const hours = JSON.parse(await readFile(resolve(root, 'content/business-hours.json'), 'utf8'));
 function checkHoursSchema(value, route) {

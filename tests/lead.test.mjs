@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {submitLead, GHL_API, MIN_FILL_MS} from '../netlify/lib/lead.mjs';
 import {createLeadHandler, createRateLimiter} from '../netlify/lib/lead-http.mjs';
 
@@ -184,7 +185,9 @@ test('every website form is live and matches what site.mjs expects', () => {
   for (const [route, kind, names] of forms) {
     const form = page(route).match(new RegExp(`<form [^>]*data-lead-form="${kind}"[\\s\\S]*?</form>`))?.[0];
     assert.ok(form, `${route}: no ${kind} form`);
-    assert.doesNotMatch(form.replace(/<input[^>]*type="file"[^>]*>/g, ''), /\bdisabled\b/);
+    assert.doesNotMatch(form.replace(/<input[^>]*type="file"[^>]*>|<button[^>]*type="submit"[^>]*>/g, ''), /\bdisabled\b/);
+    // Off until app.js can handle the form; see the next test.
+    if (kind !== 'consultation') assert.match(form, /<button[^>]*type="submit" disabled>/, `${route}: the send button must start off`);
     if (kind === 'repair') {
       assert.match(form, /type="file"[^>]*multiple[^>]*disabled/);
       for (const name of ['name', 'phone', 'email', 'postal-code', 'problem']) {
@@ -201,4 +204,21 @@ test('every website form is live and matches what site.mjs expects', () => {
     for (const name of ['name', 'phone', 'email', 'website', ...names]) assert.match(form, new RegExp(`name="${name}"`), `${route}: ${name}`);
   }
   assert.doesNotMatch(page('/privacy/'), /do not accept submissions/);
+});
+
+test('app.js turns the send button on only once it handles the form', () => {
+  // Sent any earlier, the browser reloads the page with the visitor's details in its address.
+  const app = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
+  const start = app.indexOf('const LEAD_MIN_FILL_MS');
+  const setup = app.slice(start, app.indexOf('\n});\n', start) + 5);
+  const button = {disabled: true, textContent: 'Request a consultation'};
+  const handled = [];
+  const form = {
+    querySelector: selector => (selector.startsWith('button') ? button : {}),
+    querySelectorAll: () => [],
+    addEventListener: type => handled.push([type, button.disabled]),
+  };
+  vm.runInNewContext(setup, {document: {querySelectorAll: () => [form]}, humanCheck: () => ({})});
+  assert.deepEqual(handled, [['submit', true]]);
+  assert.equal(button.disabled, false);
 });
