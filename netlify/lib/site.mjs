@@ -40,6 +40,7 @@ export const FORMS = {
       {
         name: 'appointment-type', label: 'I’d like to schedule', max: 20,
         customFieldId: 'SKg45GOfgzh35A9YFPXF',
+        // Keep the verified GHL option label; the website displays In-home consultation.
         options: {'in-home': 'Free in-home consultation', showroom: 'Showroom visit'},
         tags: {'in-home': 'in-home-consultation', showroom: 'showroom-appointment'},
       },

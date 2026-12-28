@@ -59,7 +59,7 @@ Bracketed values are filled from the recipient's real request or project.
 
 **Service (Customer Care campaign):**
 
-1. `John Crawford Company: Hi [First Name], thanks for requesting a free consultation. We will contact you to confirm a convenient time. Reply STOP to opt out or HELP for help.`
+1. `John Crawford Company: Hi [First Name], thanks for requesting an in-home consultation. We will contact you to confirm a convenient time. Reply STOP to opt out or HELP for help.`
 2. `John Crawford Company: Reminder: your appointment is scheduled for [Date] at [Time]. Questions? Call (818) 884-5464. Reply STOP to opt out or HELP for help.`
 3. `John Crawford Company: Hi [First Name], your update for [Project or Repair Request] is ready. Reply to this message or call (818) 884-5464 for assistance. Reply STOP to opt out or HELP for help.`
 

@@ -4,7 +4,7 @@
     "css_class": "location",
     "slug": "/service-areas/woodland-hills/",
     "title": "Window Treatments in Woodland Hills | John Crawford",
-    "description": "Compare custom blinds, shades, shutters and drapery at John Crawford Company's Woodland Hills showroom, or arrange a free in-home consultation.",
+    "description": "Compare custom blinds, shades, shutters and drapery at John Crawford Company's Woodland Hills showroom, or arrange an in-home consultation.",
     "heading": "Custom window treatments in Woodland Hills",
     "intro": "Arrange a visit to our Woodland Hills showroom on Ventura Boulevard to compare fabrics and finishes in person. We’re happy to help with one window or a whole home.",
     "hero_image": {
@@ -15,7 +15,7 @@
       "caption": "John outside our showroom at 22311 Ventura Blvd #101."
     },
     "hero_cta": "Schedule a showroom visit",
-    "hero_secondary": "Free in-home consultations",
+    "hero_secondary": "In-home consultations",
     "hero_secondary_href": "/services/consultation-measuring/",
     "introduction": {
       "heading": "See the choices in person.",
@@ -39,7 +39,7 @@
     "visit": {
       "heading": "Prefer to compare samples at home?",
       "paragraphs": [
-        "We also offer free in-home consultations in Woodland Hills and Warner Center. Seeing samples in your room makes it easier to compare colors and see how the fabric changes the light.",
+        "We also offer in-home consultations in Woodland Hills and Warner Center. Seeing samples in your room makes it easier to compare colors and see how the fabric changes the light.",
         "We’ll bring samples, talk through your ideas and budget, and take measurements during the visit."
       ],
       "steps": [
@@ -56,16 +56,16 @@
       {"question": "What if I need a blind or shade repaired?", "answer": "We review the product, its condition and the parts available to see whether a repair is possible. The repair request form lets you describe the problem and attach photos.", "link": {"text": "Send a blind or shade repair request", "href": "/services/blind-shade-repair/#repair-inquiry"}}
     ],
     "contact_heading": "Let’s talk about your Woodland Hills home.",
-    "contact_text": "Choose a showroom visit or a free in-home consultation. We’ll help you find a starting point, even if you’re still deciding what you like."
+    "contact_text": "Choose a showroom visit or an in-home consultation. We’ll help you find a starting point, even if you’re still deciding what you like."
   },
   {
     "name": "Bell Canyon",
     "css_class": "location",
     "slug": "/service-areas/bell-canyon/",
     "title": "Window Treatments in Bell Canyon | John Crawford Company",
-    "description": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. Request a free in-home consultation with John Crawford Company.",
+    "description": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. Request an in-home consultation with John Crawford Company.",
     "heading": "Custom window treatments in Bell Canyon",
-    "intro": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. We offer free in-home consultations so you can see samples in your own space and get help choosing.",
+    "intro": "Explore custom shades, shutters, blinds and drapery for your Bell Canyon home. We offer in-home consultations so you can see samples in your own space and get help choosing.",
     "hero_image": {
       "src": "/assets/products/vignette.jpg",
       "width": 1280,
@@ -74,7 +74,7 @@
       "caption": "Hunter Douglas Vignette® Modern Roman Shades",
       "link": {"text": "Explore Roman shades", "href": "/shades/#roman-shades"}
     },
-    "hero_cta": "Request a free in-home consultation",
+    "hero_cta": "Request an in-home consultation",
     "hero_secondary": "Call (818) 884-5464",
     "hero_secondary_href": "tel:+18188845464",
     "introduction": {
@@ -114,11 +114,114 @@
     },
     "questions_heading": "Questions about getting started",
     "faqs": [
-      {"question": "Do you have a showroom in Bell Canyon?", "answer": "Our showroom is in Woodland Hills, at 22311 Ventura Blvd #101. We serve Bell Canyon with free in-home consultations, and you’re also welcome to arrange a showroom appointment.", "link": {"text": "Visit the Woodland Hills showroom", "href": "/service-areas/woodland-hills/"}},
+      {"question": "Do you have a showroom in Bell Canyon?", "answer": "Our showroom is in Woodland Hills, at 22311 Ventura Blvd #101. We serve Bell Canyon with in-home consultations, and you’re also welcome to arrange a showroom appointment.", "link": {"text": "Visit the Woodland Hills showroom", "href": "/service-areas/woodland-hills/"}},
       {"question": "Do I need to know which product I want?", "answer": "You can start with a question or a few ideas about the room. We’ll help you explore the options, even if you haven’t settled on a style or product."},
       {"question": "Can I replace some treatments and keep others?", "answer": "Yes. We can help with one window or several rooms. We can also help you choose new fabrics and finishes that work with the treatments you want to keep."}
     ],
     "contact_heading": "Plan a visit to your Bell Canyon home.",
     "contact_text": "Tell us which rooms you’re thinking about, or ask for a showroom appointment. We serve Bell Canyon from our Woodland Hills showroom."
+  },
+  {
+    "name": "Calabasas",
+    "areas_served": [
+      "Calabasas",
+      "Hidden Hills"
+    ],
+    "css_class": "location",
+    "slug": "/service-areas/calabasas/",
+    "title": "Window Treatments in Calabasas & Hidden Hills | John Crawford",
+    "description": "Explore custom shades, shutters, blinds and drapery for your Calabasas or Hidden Hills home, with an in-home consultation from John Crawford Company.",
+    "heading": "Custom window treatments in Calabasas and Hidden Hills",
+    "intro": "Whether you’re updating one room or comparing options for your whole home, we can help you find window treatments you like living with. We offer in-home consultations in Calabasas and Hidden Hills, with samples to see in your own space.",
+    "hero_image": {
+      "src": "/assets/projects/roman-shades-calabasas.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Roman shades filtering daylight across windows and French doors in a Calabasas, California home.",
+      "caption": "Roman shades filtering daylight across windows and French doors in a Calabasas, California home.",
+      "link": {
+        "text": "Explore Roman shades",
+        "href": "/shades/#roman-shades"
+      }
+    },
+    "hero_cta": "Request an in-home consultation",
+    "hero_secondary": "Call (818) 884-5464",
+    "hero_secondary_href": "tel:+18188845464",
+    "introduction": {
+      "heading": "Roman shades in a Calabasas home.",
+      "paragraphs": [
+        "Light-colored Roman shades cover the windows and French doors in this Calabasas home. The upper windows remain uncovered, letting daylight into the room above the shades.",
+        "If you like this look, we can help you compare Roman shade fabrics in your own rooms. You don’t need to know the product name to talk with us."
+      ],
+      "link": {
+        "text": "Learn about an in-home consultation",
+        "href": "/services/consultation-measuring/"
+      }
+    },
+    "products_heading": "Shades, shutters, blinds and drapery",
+    "products_intro": "We carry Hunter Douglas and Alta window treatments. Browse the styles below to see what appeals to you, then compare fabrics, finishes and controls with us.",
+    "products": [
+      {
+        "title": "Shades",
+        "text": "Explore the clean look of roller shades, the texture of woven wood or the folds of Roman shades, with light-filtering and room-darkening options.",
+        "href": "/shades/"
+      },
+      {
+        "title": "Plantation shutters",
+        "text": "Adjustable louvers let you change the light and privacy. Compare wood, composite and vinyl collections in a range of finishes.",
+        "href": "/shutters/"
+      },
+      {
+        "title": "Blinds",
+        "text": "Wood, faux wood and metal blinds offer different finishes and slat sizes. Vertical blinds are another option for wide windows and sliding doors.",
+        "href": "/blinds/"
+      },
+      {
+        "title": "Drapery",
+        "text": "Custom fabric panels can frame a window or close across it. Explore fabrics and linings, on their own or paired with shades.",
+        "href": "/drapery/"
+      },
+      {
+        "title": "Motorized shades",
+        "text": "For high windows or shades behind furniture, motorization lets you adjust compatible treatments with a remote or app.",
+        "href": "/motorized-shades/"
+      }
+    ],
+    "visit": {
+      "heading": "A good fit makes a difference.",
+      "paragraphs": [
+        "A shade or shutter should look right and open and close smoothly. We measure in several places across and down each window, since an opening can vary from one side to the other.",
+        "John began as an installer, and that experience shapes how we help you choose. For a glass door, for example, we consider where the treatment sits when it’s open and how comfortably you can use the doorway."
+      ],
+      "link": {
+        "text": "How we measure and install window treatments",
+        "href": "/services/window-treatment-installation/"
+      },
+      "guide": {
+        "text": "Read our guide to window treatments for large windows",
+        "href": "/blog/how-to-choose-window-treatments-for-large-windows/"
+      }
+    },
+    "questions_heading": "Questions about getting started",
+    "faqs": [
+      {
+        "question": "Do you offer in-home consultations in Hidden Hills?",
+        "answer": "Yes. We serve both Hidden Hills and Calabasas from our Woodland Hills showroom. You can request a home visit to compare samples in your rooms and talk through the options."
+      },
+      {
+        "question": "Can I visit the showroom first?",
+        "answer": "Yes. Our showroom is at 22311 Ventura Blvd #101 in Woodland Hills. Visits are by appointment, Monday–Saturday, 9 a.m.–5 p.m. Call or use the contact form to arrange a time.",
+        "link": {
+          "text": "Plan a showroom visit",
+          "href": "/contact/#appointment-form"
+        }
+      },
+      {
+        "question": "Can you help if I’m only changing one room?",
+        "answer": "Absolutely. John welcomes single-window projects as well as whole-home updates. We can help you find something that works with the furniture and window treatments you’re keeping."
+      }
+    ],
+    "contact_heading": "Let’s find a starting point.",
+    "contact_text": "Tell us what you’re thinking about for your Calabasas or Hidden Hills home. Choose an in-home consultation or a showroom visit, whichever suits you."
   }
 ]
