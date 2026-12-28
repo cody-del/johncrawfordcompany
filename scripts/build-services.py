@@ -209,7 +209,7 @@ def body(page):
     contact_background = ' linen' if not faq_background else ''
     contact_details = company.contact_details().replace('Window%20treatment%20consultation', quote(page['email_subject']))
     contact = (f'<section class="section service-contact{contact_background}" id="contact" aria-labelledby="contact-heading"><div class="container service-contact-grid">'
-               f'<div class="service-prose"><h2 id="contact-heading">{e(page["contact_heading"])}</h2><p>{e(page["contact_text"])}</p>'
+               f'<div class="service-prose"><h2 id="contact-heading">{e(page["contact_heading"])}</h2><p>{company.linked_copy(page["contact_text"], page.get("contact_links", []))}</p>'
                f'{links(page["related"], page)}</div>{contact_details}</div></section>')
     return '<main id="main">' + hero + overview(page['overview'], page) + feature(page['feature'], page) + before_after(page) + project_details(page) + proof(page) + faq + contact + '</main>'
 

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {submitLead, GHL_API, MIN_FILL_MS} from '../netlify/lib/lead.mjs';
 import {createLeadHandler} from '../netlify/lib/lead-http.mjs';
 
@@ -9,7 +10,7 @@ import {createLeadHandler} from '../netlify/lib/lead-http.mjs';
 // (Netlify sets it for production builds) from switching the human check on here.
 delete process.env.TURNSTILE_SECRET_KEY;
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 const page = route => read(`dist${route}index.html`);
 const LEGAL = 'John Crawford Company';

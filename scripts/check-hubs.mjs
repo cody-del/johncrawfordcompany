@@ -126,11 +126,11 @@ for (const service of services) {
 }
 const consultationHtml = pages.get('/services/consultation-measuring/')?.html || '';
 const installationHtml = pages.get('/services/window-treatment-installation/')?.html || '';
-requireThat(consultationHtml.includes('<h1 id="page-heading">Free in-home consultation &amp; measuring</h1>') && consultationHtml.includes('id="measuring"'), 'Consultation and measuring need their own service page and heading');
+requireThat(consultationHtml.includes('<h1 id="page-heading">In-home consultation &amp; measuring</h1>') && consultationHtml.includes('id="measuring"'), 'Consultation and measuring need their own service page and heading');
 requireThat(installationHtml.includes('<h1 id="page-heading">Window treatment installation in Los Angeles</h1>') && !installationHtml.includes('Installation includes a walkthrough'), 'Installation needs its own heading and outcome-focused copy');
 for (const html of [consultationHtml, installationHtml]) {
   const hero = html.match(/<section class="section service-hero"[\s\S]*?<\/section>/)?.[0] || '';
-  requireThat(/free in-home consultation/i.test(hero) && /samples[\s\S]*home|home[\s\S]*samples/i.test(hero) && /measurements/i.test(hero), 'Both service heroes must explain the free home visit with samples and measuring');
+  requireThat(/in-home consultation/i.test(hero) && /samples[\s\S]*home|home[\s\S]*samples/i.test(hero) && /measurements/i.test(hero), 'Both service heroes must explain the in-home visit with samples and measuring');
   requireThat(hero.includes('href="/contact/#appointment-form"'), 'Both service hero actions must lead to the central appointment form');
 }
 for (const [route, { html }] of pages) {
@@ -165,7 +165,7 @@ requireThat(!/\bZIP\b|\b\d{5}\b/i.test(areaMain), 'Keep ZIP codes out of the ser
 for (const region of serviceAreas.regions) {
   requireThat(areaHtml.includes(`id="${region.id}-heading"`) && areaHtml.includes(region.heading.replaceAll('&', '&amp;')), `Service area region missing: ${region.heading}`);
   for (const place of region.communities) {
-    const location = locations.find(location => location.name === place);
+    const location = locations.find(location => (location.areas_served || [location.name]).includes(place));
     const expected = location ? `<a href="${location.slug}">${place}</a>` : place;
     requireThat(areaHtml.includes(`<li class="area-place">${expected}</li>`), `Service area community or published destination missing: ${place}`);
   }
@@ -177,7 +177,9 @@ for (const location of locations) {
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '[]');
   const service = graph.find(entity => entity['@type'] === 'Service');
   const page = graph.find(entity => entity['@type'] === 'WebPage');
-  requireThat(service?.areaServed?.name === `${location.name}, California`, `${location.slug}: describe the actual service area`);
+  const served = [service?.areaServed].flat().map(place => place?.name);
+  const expectedAreas = (location.areas_served || [location.name]).map(place => `${place}, California`);
+  requireThat(served.length === expectedAreas.length && expectedAreas.every(place => served.includes(place)), `${location.slug}: describe every actual service area`);
   requireThat(page?.publisher?.address?.addressLocality === 'Woodland Hills' && page?.publisher?.address?.streetAddress === '22311 Ventura Blvd #101', `${location.slug}: use the real Woodland Hills showroom, not an invented branch`);
   requireThat(main.includes('Appointment Only') && main.includes(hours.display), `${location.slug}: show the verified appointment hours`);
 }
