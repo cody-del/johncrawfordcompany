@@ -190,7 +190,7 @@ def intro(section, page):
             <p class="hub-form-required" id="consultation-required">Name, phone and email are required.</p>
             {sms_consent('consultation')}
             <div class="lead-form-trap" aria-hidden="true"><label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-            <button class="btn btn-primary" type="submit">Request a consultation</button>
+            <button class="btn btn-primary" type="submit" disabled>Request a consultation</button>
           </div>
           <p class="lead-form-status" role="status" tabindex="-1"></p>
           <p class="hub-form-notice" id="consultation-notice">We collect your name, phone number and email to respond to your project inquiry. <a href="/privacy/">Privacy Policy</a>.</p>

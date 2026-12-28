@@ -187,7 +187,7 @@ test('every website form is live and matches what site.mjs expects', () => {
     assert.ok(form, `${route}: no ${kind} form`);
     assert.doesNotMatch(form.replace(/<input[^>]*type="file"[^>]*>|<button[^>]*type="submit"[^>]*>/g, ''), /\bdisabled\b/);
     // Off until app.js can handle the form; see the next test.
-    if (kind !== 'consultation') assert.match(form, /<button[^>]*type="submit" disabled>/, `${route}: the send button must start off`);
+    assert.match(form, /<button[^>]*type="submit" disabled>/, `${route}: the send button must start off`);
     if (kind === 'repair') {
       assert.match(form, /type="file"[^>]*multiple[^>]*disabled/);
       for (const name of ['name', 'phone', 'email', 'postal-code', 'problem']) {
