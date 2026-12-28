@@ -17,6 +17,7 @@ DIRECTIONS = 'https://www.google.com/maps/search/?api=1&query=John+Crawford+Comp
 CONTENT_LINK_DESTINATIONS = ({page['slug'] for page in PAGES}
     | {page['slug'] for page in json.loads((ROOT / 'content/service-pages.json').read_text())}
     | {post['slug'] for post in json.loads((ROOT / 'content/blog-posts.json').read_text())}
+    | {page['slug'] for page in json.loads((ROOT / 'content/location-pages.json').read_text())}
     | {'mailto:john@johncrawford.com'})
 
 
@@ -31,7 +32,7 @@ def tag_id(value):
 def linked_text(text, links=()):
     spans = []
     for link in links:
-        if link['href'] not in CONTENT_LINK_DESTINATIONS:
+        if link['href'].split('#', 1)[0] not in CONTENT_LINK_DESTINATIONS:
             raise ValueError(f'Unknown content link: {link["href"]}')
         match = re.search(r'(?<!\w)' + re.escape(link['text']) + r'(?!\w)', text)
         if not match:
@@ -213,7 +214,7 @@ def catalog(section, keys, mode):
                            + ''.join(f'<li>{e(collection)}</li>' for collection in collections) + '</ul></div>') if collections else ''
         cards.append(f'''<article class="collection" id="{title_id}" aria-labelledby="{title_id}-heading">
           {image(key, caption=show_caption)}
-          <h3 id="{title_id}-heading">{e(item['title'])}</h3><p>{e(item['text'])}</p>{collection_list}
+          <h3 id="{title_id}-heading">{e(item['title'])}</h3><p>{linked_text(item['text'], item.get('links', []))}</p>{collection_list}
         </article>''')
     grid_class = 'collection-grid' if mode == 'Shutters' else 'collection-grid collection-grid--aligned'
     if mode == 'Shades':
@@ -252,7 +253,7 @@ def advice(sections, linen=False, section_id=None):
     return '<div' + anchor + ' class="section hub-advice-section' + (' linen' if linen else '') + '"><div class="container hub-advice-grid">' + ''.join(blocks) + '</div></div>'
 
 
-def detail_panel(sections, photo_key, title, panel_id, topic_titles=None, prefix='hub-detail', modifiers='', quotes_below=False):
+def detail_panel(sections, photo_key, title, panel_id, topic_titles=None, prefix='hub-detail', modifiers='', quotes_below=False, photo_caption=None):
     photo = IMAGES[photo_key]
     topics = []
     for topic_title, section in zip(topic_titles or [s['title'] for s in sections], sections):
@@ -265,7 +266,7 @@ def detail_panel(sections, photo_key, title, panel_id, topic_titles=None, prefix
       <div class="container {prefix}-panel">
         <figure class="{prefix}-photo">
           <img src="{e(photo['src'])}" alt="{e(photo['alt'])}" width="{photo['width']}" height="{photo['height']}" loading="lazy" decoding="async">
-          <figcaption>{e(photo['caption'])}</figcaption>
+          <figcaption>{e(photo_caption or photo['caption'])}</figcaption>
         </figure>
         <div class="{prefix}-copy">
           <h2 id="{panel_id}-heading">{e(title)}</h2>
@@ -338,7 +339,7 @@ for page in PAGES:
     if name == 'Motorized Shades':
         body += [powerview(secs[2]),
                  advice([secs[4]], section_id='motorization-power'),
-                 detail_panel(secs[5:7], 'powerview', 'Motorized shade installation and support', 'motorization-support', modifiers=' hub-detail--controls hub-detail--reverse', quotes_below=True),
+                 detail_panel(secs[5:7], 'designer-roller', 'Motorized shade installation and support', 'motorization-support', modifiers=' hub-detail--controls hub-detail--reverse', quotes_below=True, photo_caption='Hunter Douglas Designer Roller Shades · Manufacturer photo'),
                  faq(secs[7], linen=False), contact(secs[8], secondary_note=secs[3])]
     else:
         catalog_section = secs[2] if name != 'Shutters' else {**secs[1], 'title': 'Hunter Douglas shutter collections', 'paragraphs': []}
@@ -404,10 +405,10 @@ def support_page(name, slug, title, description, body):
 support_page('Privacy Policy', '/privacy/', 'Privacy Policy | John Crawford Company',
     'How John Crawford Company handles website consultation requests, contact information, hosting and embedded services.', '''
   <h1>Privacy Policy</h1>
-  <p class="statement-date">Effective November 25, 2026.</p>
+  <p class="statement-date">Effective December 11, 2026.</p>
   <p>This policy describes information collected through the John Crawford Company website and how to contact us about it.</p>
   <h2>Information you provide</h2>
-  <p>When you send a form on this website, we receive the contact details and project information you enter, and your SMS consent choices: whether you selected the optional service text box, the optional promotional text box, both or neither, with the date, time and page of that choice. If you email us, we receive the contact information, project details and any photos or attachments you choose to send.</p>
+  <p>When you send a form on this website, we receive the contact details and project information you enter, including repair photos you choose to upload, and your SMS consent choices: whether you selected the optional service text box, the optional promotional text box, both or neither, with the date, time and page of that choice. If you email us, we receive the contact information, project details and any photos or attachments you choose to send.</p>
   <h2>How your information is used</h2>
   <p>We use inquiry information to respond, discuss your project and provide the help you request. Our website providers also process information to operate and protect the website.</p>
   <h2>Website providers</h2>
@@ -428,10 +429,10 @@ support_page('Privacy Policy', '/privacy/', 'Privacy Policy | John Crawford Comp
 support_page('Terms of Service', '/terms/', 'Terms of Service | John Crawford Company',
     'Terms for using the John Crawford Company website, requesting a consultation or quote, and visiting the Woodland Hills showroom.', '''
   <h1>Terms of Service</h1>
-  <p class="statement-date">Effective November 25, 2026.</p>
+  <p class="statement-date">Effective December 11, 2026.</p>
   <p>These terms apply to your use of the John Crawford Company website. By using the website, you agree to them.</p>
   <h2>Using this website</h2>
-  <p>The website gives general information about window treatments, repairs, upholstery and our services. Product images show manufacturer collections and are not presented as John Crawford Company installations. Please do not misuse the website, send false information, interfere with its operation or submit automated requests through its forms.</p>
+  <p>The website gives general information about window treatments, repairs, upholstery and our services. The site includes manufacturer product images and photos supplied by John Crawford Company. Manufacturer images illustrate the named collections; they are not presented as John Crawford Company installations. Please do not misuse the website, send false information, interfere with its operation or submit automated requests through its forms.</p>
   <h2>Consultation and quote requests</h2>
   <p>Sending a form, email or phone request does not place an order or create an obligation to buy. Product choices, measurements, pricing, installation timing and other project details are confirmed with you directly before anything is ordered. Product features, colors and availability are set by the manufacturers and may change.</p>
   <h2 id="sms-terms">SMS Terms</h2>
