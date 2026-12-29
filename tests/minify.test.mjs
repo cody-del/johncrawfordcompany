@@ -28,7 +28,7 @@ test('the minified app.js keeps its globals, form endpoints, Turnstile, Lead and
     assert.ok(app.includes(text), `minified app.js lost ${text}`);
   }
   assert.deepEqual(app.match(/fbq\([^)]*\)/g), ['fbq("track","Lead")']);
-  assert.deepEqual(app.match(/gtag\("event","[a-z_]+"/g), ['gtag("event","phone_click"', 'gtag("event","generate_lead"']);
+  assert.deepEqual(app.match(/gtag\("event","[a-z_]+"/g), ['gtag("event","phone_click"', 'gtag("event","generate_lead"', 'gtag("event","conversion"']);
   assert.ok(app.includes('gtag("event","generate_lead")'), 'generate_lead must still send no parameters');
   const phone = app.slice(0, app.indexOf('const menuToggle='));
   assert.ok(phone.startsWith('document.addEventListener("click",') && phone.endsWith('},!0);'), 'phone_click must stay a first, capture-phase listener');

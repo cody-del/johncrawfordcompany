@@ -373,6 +373,7 @@ document.querySelectorAll('form[data-lead-form]').forEach(form => {
       // GA4 lead, same rule: only for a lead GHL confirmed, only if the visitor allowed Performance cookies
       // (gtag exists only on www.johncrawfordcompany.com after consent). No contact details are sent.
       try { if (typeof gtag === 'function') gtag('event', 'generate_lead'); } catch {}
+      sendAdsLead(payload.email, result.contactId);
     } catch (error) {
       show(error.name === 'TimeoutError' || error instanceof TypeError || error instanceof SyntaxError ? LEAD_CALL_US : error.message, true);
     } finally {
@@ -398,6 +399,25 @@ document.querySelectorAll('.repair-upload-field input[type="file"]').forEach(inp
   input.addEventListener('change', update);
   input.form.addEventListener('reset', () => { selection.textContent = 'No photos selected'; });
 });
+
+// Google Ads lead: the go. landing pages' "SS - Submit Lead Form" conversion, so an ad visitor who
+// sends a form here is counted too. Only for a lead GHL confirmed, and only if the visitor allows
+// Targeting cookies at that moment; gtag exists only on the live site after Performance consent.
+// The id is the landing pages' own, so someone who sends both forms counts once. Email only (the
+// tag hashes it): the SMS policy says phone numbers aren't shared. It rides on this one event, so
+// GA4 never receives it. The ad click itself is stored by the GA4 tag on the first page.
+function sendAdsLead(email, contactId) {
+  try {
+    if (typeof gtag !== 'function' || !contactId) return;
+    if (!CookieScript.instance.currentState().categories.includes('targeting')) return;
+    gtag('config', 'AW-853283675', { send_page_view: false });
+    gtag('event', 'conversion', {
+      send_to: 'AW-853283675/sDwoCL-Q6uEcENum8JYD',
+      transaction_id: 'lead_' + contactId,
+      user_data: { email: String(email).trim().toLowerCase() },
+    });
+  } catch {}
+}
 
 // Canvas exports a compact JPEG and removes camera metadata before any upload.
 async function prepareRepairPhoto(file) {
