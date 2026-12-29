@@ -132,6 +132,35 @@ test('phone_click sends nothing without consent (no gtag) and never queues to da
   const app = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
   assert.doesNotMatch(app, /dataLayer/, 'app.js must not push to dataLayer itself: that would queue hits before consent');
   const calls = app.match(/gtag\('event', '[a-z_]+'/g) || [];
-  assert.deepEqual(calls, ["gtag('event', 'phone_click'", "gtag('event', 'generate_lead'"]);
+  assert.deepEqual(calls, ["gtag('event', 'phone_click'", "gtag('event', 'generate_lead'", "gtag('event', 'conversion'"]);
   assert.match(app, /if \(typeof gtag === 'function'\) gtag\('event', 'phone_click'/);
+});
+
+// Google Ads lead conversion: runs sendAdsLead from app.js with a stubbed gtag and CookieScript.
+function adsLead({gtag = true, categories = ['strict', 'performance', 'targeting'], cookieScript = true, email = ' Ada@Example.com ', contactId = 'c1'} = {}) {
+  const app = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
+  const start = app.indexOf('function sendAdsLead(');
+  const calls = [];
+  const sandbox = {email, contactId};
+  if (gtag) sandbox.gtag = (...args) => calls.push(JSON.parse(JSON.stringify(args)));
+  if (cookieScript) sandbox.CookieScript = {instance: {currentState: () => ({categories})}};
+  vm.runInNewContext(app.slice(start, app.indexOf('\n}\n', start) + 3) + 'sendAdsLead(email, contactId);', sandbox);
+  return calls;
+}
+
+test('the Google Ads lead goes out once, with the shared lead id and the email only', () => {
+  assert.deepEqual(adsLead(), [
+    ['config', 'AW-853283675', {send_page_view: false}],
+    ['event', 'conversion', {send_to: 'AW-853283675/sDwoCL-Q6uEcENum8JYD', transaction_id: 'lead_c1', user_data: {email: 'ada@example.com'}}],
+  ]);
+});
+
+test('no Google Ads hit without Targeting consent, the Google tag, CookieScript or a confirmed contact', () => {
+  for (const missing of [{categories: ['strict', 'performance']}, {gtag: false}, {cookieScript: false}, {contactId: null}]) {
+    assert.deepEqual(adsLead(missing), [], JSON.stringify(missing));
+  }
+  const app = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
+  assert.equal(app.split('sendAdsLead(payload.email, result.contactId);').length - 1, 1);
+  assert.ok(app.indexOf('sendAdsLead(payload.email') > app.indexOf('Thank you. We received your request'), 'the conversion must follow the confirmed thank-you');
+  for (const file of pages(dist)) assert.doesNotMatch(readFileSync(file, 'utf8'), /AW-\d/, `${file}: the Ads tag must not load with the page`);
 });

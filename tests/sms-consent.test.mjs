@@ -220,5 +220,6 @@ test('privacy page is accurate about hosting and analytics', () => {
   const privacy = text(page('/privacy/'));
   assert.doesNotMatch(privacy, /ChatGPT Sites|audience-tracking/);
   assert.match(privacy, /If you allow Performance cookies, we use Google Analytics 4/);
+  assert.match(privacy, /If you allow both Performance and Targeting cookies, we also use the Google tag from Google Ads/);
   assert.match(privacy, /22311 Ventura Blvd #101, Woodland Hills, CA 91364/);
 });
