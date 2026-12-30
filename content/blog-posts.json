@@ -1,5 +1,248 @@
 [
   {
+    "name": "Curtains Over Blinds: Getting the Rod, Clearance and Fabric Layers Right",
+    "heading": "Curtains Over Blinds: Getting the Rod, Clearance and Fabric Layers Right",
+    "slug": "/blog/curtains-over-blinds/",
+    "title": "Curtains Over Blinds: Planning Drapery | John Crawford",
+    "description": "Plan curtains over blinds with advice on rod projection, fabric stack, lining and Carole Fabrics custom drapes from John Crawford Company.",
+    "excerpt": "Plan curtains over blinds with advice on rod projection, fabric stack, lining and Carole Fabrics custom drapes from John Crawford Company.",
+    "published": "2027-01-25",
+    "author": "John Crawford Company",
+    "cover": {
+      "src": "/assets/products/carole-drapery.jpg",
+      "width": 1025,
+      "height": 513,
+      "alt": "Pale blue drapery beside a white-framed window, a sofa and a dark blue cabinet.",
+      "caption": "Carole Fabrics® Custom Drapes · Hunter Douglas"
+    },
+    "intro": [
+      "Adding curtains over blinds can change the appearance of a room without making the blind responsible for every part of the window's look. The blind can handle daily light adjustments while the drapery brings fabric, color and another layer of coverage.",
+      "Before choosing the fabric, decide what the curtains need to do. Panels that remain at the sides require a different arrangement from drapes that close across the glass each evening. That decision guides the rod or track, the fabric and the space needed around the existing blind."
+    ],
+    "sections": [
+      {
+        "id": "side-panels-or-curtains-that-close",
+        "heading": "Side panels or curtains that close?",
+        "table": {
+          "columns": [
+            "Planning question",
+            "Stationary side panels",
+            "Drapery that opens and closes"
+          ],
+          "rows": [
+            [
+              "Main role",
+              "Frame the window and add fabric",
+              "Cover the opening as well as frame it"
+            ],
+            [
+              "Movement",
+              "Remain in place",
+              "Travel along a rod or track"
+            ],
+            [
+              "Space to allow",
+              "The planned fullness at each side",
+              "The gathered fabric when fully open"
+            ],
+            [
+              "Privacy contribution",
+              "The blind still supplies most coverage across the glass",
+              "Drapery can add coverage when closed"
+            ],
+            [
+              "Hardware planning",
+              "Support the panels at their fixed positions",
+              "Support the fabric and allow the full travel"
+            ]
+          ],
+          "caption": "Side panels or curtains that close?"
+        }
+      },
+      {
+        "id": "measure-what-projects-in-front-of-the-wall",
+        "heading": "Measure what projects in front of the wall",
+        "paragraphs": [
+          "An existing blind may have a valance, headrail or bracket that extends beyond the frame. A curtain rod needs enough projection for the fabric to hang and move in front of it. The deepest part of the existing treatment is more useful than the glass alone when planning that clearance.",
+          "The controls need access, too. A curtain panel should not make the blind difficult to operate or catch on its hardware. If the window has a handle or opens into the room, we include that movement in the layout."
+        ]
+      },
+      {
+        "id": "allow-for-the-fabric-when-the-curtains-are-open",
+        "heading": "Allow for the fabric when the curtains are open",
+        "paragraphs": [
+          "Fabric gathers at the sides when drapery opens. The amount of space it occupies depends on the material, fullness, heading style and hardware. That gathered fabric can cover part of the glass if there is limited wall space beside the window.",
+          "We look at the available space before setting the rod width. A nearby corner, cabinet or doorway may limit where the fabric can sit. A symmetrical arrangement may look appealing on paper but need adjusting around the actual room."
+        ]
+      },
+      {
+        "id": "choose-fabric-and-lining-for-their-separate-roles",
+        "heading": "Choose fabric and lining for their separate roles",
+        "paragraphs": [
+          "Color and texture affect the appearance of the drapery. Lining influences how it hangs, how much light passes through and the coverage it provides. Compare the combination rather than selecting the face fabric first and treating the lining as an afterthought.",
+          "Carole Fabrics, a Hunter Douglas partner company, offers custom drapes and side panels in pleated, non-pleated and Ripplefold styles, with hardware and decorative trim options. That gives you choices in how the fabric forms at the top and falls beside the blind.",
+          "A patterned drape can work with a quiet blind finish, while a textured solid can add interest without another large pattern. Samples are helpful beside your existing rug, upholstery and window treatment."
+        ]
+      },
+      {
+        "id": "use-the-layers-to-address-the-light-you-want-to-change",
+        "heading": "Use the layers to address the light you want to change",
+        "paragraphs": [
+          "Describe the specific problem: an exposed room after dark, morning light at the sides of a bedroom blind, or a window that needs fabric around it. The answer may involve different drapery coverage or lining depending on that need.",
+          "Stationary panels alone will not close across the glass. If evening coverage is part of the goal, plan working drapery or another suitable treatment. For a darker bedroom, the arrangement around the sides and top deserves attention along with the fabrics."
+        ]
+      },
+      {
+        "id": "plan-the-complete-window-before-ordering",
+        "heading": "Plan the complete window before ordering",
+        "paragraphs": [
+          "Existing blinds do not all need replacing to add drapery. We first review their condition, the mounting space and the way the new layers will operate. The rod or track must support the chosen fabric and allow the movement you expect.",
+          "John Crawford Company helps with custom drapery fabric, lining and hardware selection as well as measuring and installation. Arrange a Woodland Hills showroom appointment or an in-home consultation to plan the layers around the blinds you already have."
+        ],
+        "links": [
+          {
+            "paragraph": 1,
+            "text": "custom drapery",
+            "href": "/drapery/"
+          },
+          {
+            "paragraph": 1,
+            "text": "in-home consultation",
+            "href": "/services/consultation-measuring/"
+          }
+        ],
+        "cta": {
+          "text": "Request an in-home consultation",
+          "href": "/contact/#appointment-form"
+        }
+      }
+    ],
+    "published_display": "January 25, 2027",
+    "css_class": "blog-article"
+  },
+  {
+    "name": "Wood vs. Composite Shutters: Heritance or NewStyle?",
+    "heading": "Wood vs. Composite Shutters: Heritance or NewStyle?",
+    "slug": "/blog/wood-vs-composite-shutters/",
+    "title": "Wood vs. Composite Shutters | Heritance & NewStyle",
+    "description": "Compare Hunter Douglas Heritance wood shutters and NewStyle composite shutters, including finishes, louver sizes, panel layout and window clearance.",
+    "excerpt": "Compare Hunter Douglas Heritance wood shutters and NewStyle composite shutters, including finishes, louver sizes, panel layout and window clearance.",
+    "published": "2027-01-11",
+    "author": "John Crawford Company",
+    "cover": {
+      "src": "/assets/products/heritance.jpg",
+      "width": 1280,
+      "height": 608,
+      "alt": "Dark wood shutters across a wide window wall beside a dining table and kitchen.",
+      "caption": "Hunter Douglas Heritance® Wood Shutters"
+    },
+    "intro": [
+      "The material is one decision in a shutter project. The finish, louver size and panel layout determine much of what you will see and how comfortably the shutters will open around the room.",
+      "For Hunter Douglas, Heritance Wood Shutters and NewStyle Composite Shutters offer two ways to create a fitted interior shutter. Comparing wood vs. composite shutters is most useful when you look at these choices together rather than choosing a material before considering the window."
+    ],
+    "sections": [
+      {
+        "id": "the-material-and-finish-differ",
+        "heading": "The material and finish differ",
+        "table": {
+          "columns": [
+            "Choice",
+            "Heritance Wood Shutters",
+            "NewStyle Composite Shutters"
+          ],
+          "rows": [
+            [
+              "Construction material",
+              "Natural hardwood",
+              "Composite material"
+            ],
+            [
+              "Finish direction",
+              "Painted or stained wood; custom options available",
+              "Low-luster finish with a painted-wood appearance"
+            ],
+            [
+              "Louver sizes",
+              "2½, 3½ or 4½ inches",
+              "2½, 3½ or 4½ inches"
+            ],
+            [
+              "What to compare closely",
+              "Grain, stain or paint beside existing woodwork",
+              "Finish color and sheen beside trim and furnishings"
+            ],
+            [
+              "Planning needed for both",
+              "Frame fit, panel layout and opening clearance",
+              "Frame fit, panel layout and opening clearance"
+            ]
+          ],
+          "caption": "The material and finish differ"
+        }
+      },
+      {
+        "id": "consider-heritance-when-the-wood-finish-matters",
+        "heading": "Consider Heritance when the wood finish matters",
+        "paragraphs": [
+          "Heritance shutters are made from natural hardwood and offer painted and stained finishes, including custom paint and stain options. They deserve a close look if you want visible wood grain or are coordinating with cabinetry, furniture or an existing wood finish.",
+          "Compare the actual finish samples in the room. A stain can look different beside a wood floor than it does on its own. You may prefer a close relationship between the tones, or you may want the shutters to stand apart as a window feature.",
+          "Painted wood is another possibility. Choosing a painted appearance does not automatically settle the material question; it gives you a reason to compare both collections side by side."
+        ]
+      },
+      {
+        "id": "look-at-newstyle-for-its-composite-construction",
+        "heading": "Look at NewStyle for its composite construction",
+        "paragraphs": [
+          "NewStyle shutters combine composite materials with a low-luster finish intended to resemble finely painted wood. Hunter Douglas positions the collection around durability as well as appearance.",
+          "Assess the finish where it meets the frame and surrounding trim. Two similar whites can differ in warmth or sheen. The room's daylight can make those differences easier to see than a photograph does.",
+          "Both Heritance and NewStyle have several louver sizes. That allows the material choice and the scale of the louvers to be considered separately rather than assuming a particular material requires a particular look."
+        ]
+      },
+      {
+        "id": "plan-how-the-panels-will-open",
+        "heading": "Plan how the panels will open",
+        "paragraphs": [
+          "A shutter panel occupies space as it swings into the room. Nearby furniture, a deep sill or a projecting window handle can affect the arrangement. The number of panels also changes the pattern across the glass and where the panel edges fall.",
+          "Think about how often you expect to open the entire panel. If you usually adjust only the louvers, the priorities may differ from a window you regularly open for air or cleaning. We check the movement you need while reviewing the layout."
+        ]
+      },
+      {
+        "id": "louver-size-affects-more-than-the-closed-appearance",
+        "heading": "Louver size affects more than the closed appearance",
+        "paragraphs": [
+          "Broader louvers create a different pattern and view between them when open. They also need room to rotate without hitting handles or glass. Frame depth and the available mounting position help determine which arrangements work.",
+          "For a bedroom, discuss the darkness you expect. Shutters can reduce incoming light, but small gaps around panels and louvers may remain visible. We review coverage and whether another layer would suit your needs."
+        ]
+      },
+      {
+        "id": "include-the-rooms-exposure-in-the-discussion",
+        "heading": "Include the room's exposure in the discussion",
+        "paragraphs": [
+          "Tell us about moisture and strong sunlight before choosing. A bathroom or a particularly exposed window may call for another material comparison. Hunter Douglas Palm Beach Polysatin Vinyl Shutters are a separate vinyl option designed for those conditions; they are not the same material as NewStyle composite shutters.",
+          "From our Woodland Hills showroom, John Crawford Company helps compare shutter materials, finishes and panel arrangements, with measuring and installation handled by our team. An appointment gives us a chance to look at the window as well as the finish you like."
+        ],
+        "links": [
+          {
+            "paragraph": 1,
+            "text": "shutter materials",
+            "href": "/shutters/"
+          },
+          {
+            "paragraph": 1,
+            "text": "An appointment",
+            "href": "/contact/"
+          }
+        ],
+        "cta": {
+          "text": "Request an in-home consultation",
+          "href": "/contact/#appointment-form"
+        }
+      }
+    ],
+    "published_display": "January 11, 2027",
+    "css_class": "blog-article"
+  },
+  {
     "name": "Do Woven Wood Shades Need a Liner? A Closer Look at Provenance",
     "heading": "Do Woven Wood Shades Need a Liner? A Closer Look at Provenance",
     "slug": "/blog/woven-wood-shades-with-liner/",
