@@ -189,6 +189,22 @@ requireThat(isLeadForm(contactForm, 'contact'), 'Contact form must send leads to
 requireThat(contactForm.includes('autocomplete="postal-code"') && contactForm.includes('<select id="company-product"') && contactForm.includes('<textarea id="company-message"'), 'Contact form must include ZIP code, product interest and message');
 const appointmentOptions = contactForm.match(/<fieldset class="company-appointment-options">[\s\S]*?<\/fieldset>/)?.[0] || '';
 requireThat((appointmentOptions.match(/name="appointment-type"/g) || []).length === 2 && (appointmentOptions.match(/type="radio">/g) || []).length === 2 && !/\brequired\b|\bchecked\b|type="checkbox"/.test(appointmentOptions), 'Contact appointment choices must be one optional, unchecked radio group');
+// FAQ markup may only repeat questions and answers a visitor can read on the same page.
+const plainText = value => value.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+let faqPages = 0;
+for (const [route, { html }] of pages) {
+  const entities = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => [JSON.parse(match[1])].flat());
+  const faq = entities.filter(entity => entity['@type'] === 'FAQPage');
+  if (!faq.length) continue;
+  faqPages++;
+  requireThat(faq.length === 1, `${route}: expected one FAQPage block`);
+  const visible = [...html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)].map(match => [plainText(match[1]), plainText(match[2])]);
+  const marked = faq[0].mainEntity.map(question => [plainText(question.name), plainText(question.acceptedAnswer.text)]);
+  requireThat(marked.length > 0 && JSON.stringify(marked) === JSON.stringify(visible), `${route}: FAQ markup must match the visible questions and answers exactly`);
+}
+for (const route of ['/', '/shades/', '/blinds/', '/shutters/', '/drapery/', '/motorized-shades/']) {
+  requireThat(/"@type": ?"FAQPage"/.test(pages.get(route)?.html || ''), `${route}: FAQ markup missing for its visible questions`);
+}
 // sitemap.xml lists exactly the indexable pages (scripts/build-sitemap.py), and robots.txt points to it.
 const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8').catch(() => '');
 const listed = [...sitemap.matchAll(/<loc>https:\/\/www\.johncrawfordcompany\.com(\/[^<]*)<\/loc>/g)].map(match => match[1]).sort();

@@ -25,7 +25,8 @@ for (const match of html.matchAll(/(?:src|href)="((?:assets\/)[^"]+|styles\.css(
   catch { errors.push(`Missing asset: ${match[1]}`); }
 }
 for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-  try { const schema = JSON.parse(match[1]); assert.equal(schema.telephone, '+1-818-884-5464'); }
+  // The FAQ block has no phone; scripts/check-hubs.mjs checks it against the visible questions.
+  try { const schema = JSON.parse(match[1]); if (schema['@type'] !== 'FAQPage') assert.equal(schema.telephone, '+1-818-884-5464'); }
   catch (error) { errors.push(`Invalid business structured data: ${error.message}`); }
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

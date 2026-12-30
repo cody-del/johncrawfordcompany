@@ -110,6 +110,14 @@ def head(page, hero_key=None, accessibility=False):
                           'dayOfWeek': HOURS['days'],
                           'opens': HOURS['opens'], 'closes': HOURS['closes']}]}
     }]
+    # FAQ markup repeats the questions the page shows (see faq()), nothing more.
+    faqs = [q for section in page.get('sections', []) for q in section.get('faqs', [])]
+    if faqs:
+        schema.append({
+            '@context': 'https://schema.org', '@type': 'FAQPage',
+            'mainEntity': [{'@type': 'Question', 'name': q['question'],
+                            'acceptedAnswer': {'@type': 'Answer', 'text': q['answer']}} for q in faqs]
+        })
     return f'''<!doctype html>
 <html lang="en">
 <head>
